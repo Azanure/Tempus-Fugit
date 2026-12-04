@@ -1,0 +1,168 @@
+.paillasse-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 74px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+}
+
+.paillasse-reactifs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.paillasse-reactif {
+  display: grid;
+  grid-template-columns: 30px 16px minmax(0, 1fr) 22px 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--teinte);
+}
+
+.paillasse-reactif.choisi {
+  border-color: var(--filet);
+  border-left-color: var(--teinte);
+  background: var(--papier);
+}
+
+.paillasse-dose {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--duree-courte);
+}
+
+.paillasse-dose:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.paillasse-dose:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 1px;
+}
+
+.paillasse-dose[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.paillasse-flacon {
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--teinte);
+}
+
+.paillasse-nom {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.paillasse-nombre {
+  font-family: var(--police-titres);
+  font-size: 22px;
+  text-align: right;
+}
+
+.paillasse-schema {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+
+.paillasse-verre {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.paillasse-graduation {
+  stroke: var(--gris-clair);
+  stroke-width: 1;
+}
+
+.paillasse-liquide {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition:
+    transform var(--duree) var(--courbe-sortie),
+    fill var(--duree);
+}
+
+.paillasse-coupelle {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+}
+
+.paillasse-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.paillasse-mesures {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: stretch;
+  justify-content: center;
+  list-style: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--encre-douce);
+}
+
+.paillasse-mesures li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.paillasse-mesures li.juste {
+  font-weight: 500;
+  color: var(--vert);
+}
+
+.paillasse-pastille {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--encre);
+  border-radius: 50%;
+}
+
+.minijeu-commandes .paillasse-vider {
+  flex: none;
+  width: auto;
+  margin-top: 0;
+  padding: 11px 14px;
+}
+
+.contraste-eleve .paillasse-scene,
+.contraste-eleve .paillasse-dose,
+.contraste-eleve .paillasse-reactif.choisi {
+  border-color: var(--encre);
+}
+
+.contraste-eleve .paillasse-legende {
+  fill: var(--encre);
+}

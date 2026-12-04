@@ -1,0 +1,107 @@
+.fronde-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: radial-gradient(circle at 16% 50%, var(--papier-clair), var(--papier) 75%);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.fronde-etoile {
+  fill: var(--gris-clair);
+  opacity: 0.6;
+}
+
+.fronde-orbite {
+  fill: none;
+  stroke: var(--gris-clair);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.fronde-fenetre {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 9;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.fronde-terre {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+  stroke-width: 1.5;
+}
+
+.fronde-lune {
+  fill: var(--filet);
+  stroke: var(--gris);
+  stroke-width: 1.2;
+}
+
+.fronde-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.fronde-trajectoire {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fronde-trajectoire.manquee {
+  stroke: var(--rouge);
+  stroke-dasharray: 5 4;
+}
+
+.fronde-capsule {
+  fill: var(--rouge);
+  stroke: var(--papier-clair);
+  stroke-width: 1.5;
+}
+
+.fronde-reussites {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.fronde-pastille {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--or-sombre);
+  border-radius: 50%;
+  transition: background var(--duree) var(--courbe-sortie);
+}
+
+.fronde-pastille.pleine {
+  background: var(--or);
+}
+
+.contraste-eleve .fronde-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .fronde-orbite {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .fronde-legende,
+.contraste-eleve .fronde-etoile {
+  fill: var(--encre);
+}
+
+.fronde-legende.a-droite {
+  text-anchor: start;
+}

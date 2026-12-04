@@ -1,0 +1,152 @@
+.circuitsel-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.circuitsel-fond {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+  stroke-width: 1;
+}
+
+.circuitsel-case.tournante {
+  cursor: pointer;
+}
+
+.circuitsel-case.tournante:hover .circuitsel-fond {
+  fill: var(--papier);
+}
+
+.circuitsel-fils {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--duree-courte) var(--courbe-sortie);
+}
+
+.circuitsel-cadre {
+  fill: none;
+}
+
+.circuitsel-fils line {
+  stroke: var(--gris-clair);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.circuitsel-fils circle {
+  fill: var(--gris-clair);
+}
+
+.circuitsel-fils.alimentes line {
+  stroke: var(--or);
+}
+
+.circuitsel-fils.alimentes circle {
+  fill: var(--or);
+}
+
+.circuitsel-batterie rect {
+  fill: var(--encre);
+}
+
+.circuitsel-batterie text {
+  font-family: var(--police-texte);
+  font-size: 12px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: var(--papier);
+}
+
+.circuitsel-maison path,
+.circuitsel-maison rect {
+  fill: var(--papier-clair);
+  stroke: var(--encre);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.circuitsel-maison .circuitsel-fenetre {
+  fill: var(--gris);
+}
+
+.circuitsel-maison.eclairee .circuitsel-fenetre {
+  fill: var(--or);
+}
+
+.circuitsel-curseur {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.circuitsel:focus-visible .circuitsel-curseur {
+  opacity: 1;
+}
+
+.circuitsel-ciel {
+  fill: url(#circuitsel-degrade);
+}
+
+.circuitsel-ciel-haut {
+  stop-color: var(--papier-clair);
+}
+
+.circuitsel-ciel-bas {
+  stop-color: var(--or-pale);
+}
+
+.circuitsel-nuit {
+  fill: #141a26;
+}
+
+.circuitsel-etoile {
+  fill: var(--or);
+}
+
+.circuitsel-soleil {
+  fill: var(--or);
+}
+
+.circuitsel-sol {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+}
+
+.circuitsel-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.contraste-eleve .circuitsel-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .circuitsel-fond,
+.contraste-eleve .circuitsel-sol {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .circuitsel-fils line {
+  stroke: var(--gris);
+}
+
+.contraste-eleve .circuitsel-fils.alimentes line {
+  stroke: var(--or-sombre);
+}
+
+.contraste-eleve .circuitsel-legende {
+  fill: var(--encre);
+}

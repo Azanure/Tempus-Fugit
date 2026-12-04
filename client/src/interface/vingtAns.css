@@ -1,0 +1,638 @@
+.panneau:has(> .vingt-ans) {
+  width: min(680px, calc((100vw - 32px) / var(--echelle-texte)));
+}
+
+/* Sur un écran large : la table à gauche, les règles et les décisions à droite */
+@media (min-width: 1000px) {
+  .panneau:has(> .vingt-ans) {
+    width: min(1180px, calc((100vw - 48px) / var(--echelle-texte)));
+  }
+
+  .vingt-ans {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'table entete'
+      'table jeu';
+    column-gap: 36px;
+    align-items: start;
+  }
+
+  .vingt-ans-entete {
+    grid-area: entete;
+  }
+
+  .vingt-ans-tapis {
+    grid-area: table;
+    margin-bottom: 0;
+  }
+
+  .vingt-ans-jeu {
+    grid-area: jeu;
+  }
+}
+
+.vingt-ans .bouton:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 3px;
+}
+
+.vingt-ans .bouton kbd {
+  margin-left: 6px;
+  color: var(--encre);
+}
+
+/* La table */
+
+.vingt-ans-tapis {
+  padding: 20px 22px 18px;
+}
+
+.vingt-ans-rangee {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vingt-ans-rangee-visiteur {
+  align-items: flex-end;
+}
+
+.vingt-ans-main {
+  min-width: 0;
+}
+
+.vingt-ans-main-banque .carte-de-jeu {
+  --depart-x: 260px;
+  --depart-y: -60px;
+}
+
+.vingt-ans-main-visiteur .carte-de-jeu {
+  --depart-x: 300px;
+  --depart-y: -300px;
+}
+
+.vingt-ans-frise-texte {
+  margin: 10px 0 8px;
+  font-family: var(--police-titres);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--carton);
+}
+
+.archive-incarnee-nom .vingt-ans-frise-texte {
+  margin: 0 0 0 8px;
+  font-size: 18px;
+}
+
+.vingt-ans-frise-texte .tapis-legende {
+  margin-right: 8px;
+  font-family: var(--police-texte);
+}
+
+.vingt-ans-cartes {
+  display: flex;
+  gap: 10px;
+  min-height: 148px;
+  list-style: none;
+}
+
+.vingt-ans-cartes-serrees {
+  gap: 0;
+}
+
+.vingt-ans-cartes-serrees > li + li {
+  margin-left: -34px;
+}
+
+.vingt-ans-cartes-tres-serrees > li + li {
+  margin-left: -58px;
+}
+
+.vingt-ans-emplacement {
+  display: flex;
+  gap: 10px;
+}
+
+.vingt-ans-emplacement span {
+  width: 106px;
+  height: 148px;
+  border: 1px dashed rgba(226, 201, 147, 0.45);
+  border-radius: 9px;
+}
+
+/* Les cartes-inventions */
+
+.vingt-ans-recto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.vingt-ans-recto-voile {
+  margin: -10px -11px;
+  padding: 22px 11px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, var(--carton) 0 7px, #efeadf 7px 14px);
+}
+
+.vingt-ans-coin {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vert);
+}
+
+.vingt-ans-coin-bas {
+  top: auto;
+  left: auto;
+  right: 9px;
+  bottom: 7px;
+  transform: rotate(180deg);
+}
+
+.vingt-ans-recto-annee {
+  font-family: var(--police-titres);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.vingt-ans-recto-titre {
+  font-family: var(--police-titres);
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.vingt-ans-recto-voile .vingt-ans-recto-titre {
+  font-style: italic;
+  color: var(--gris);
+}
+
+.vingt-ans-recto-valeur {
+  padding-top: 4px;
+  border-top: 1px solid var(--filet);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--vert);
+}
+
+.carte-de-jeu-ternie .carte-de-jeu-recto {
+  transition-delay: 0.6s;
+}
+
+/* Le sabot et le pot */
+
+.vingt-ans-sabot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vingt-ans-sabot-paquet {
+  position: relative;
+  width: 48px;
+  height: 64px;
+}
+
+.vingt-ans-sabot-paquet span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--laiton);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 5px, rgba(176, 141, 87, 0.4) 5px 6px),
+    var(--encre);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.vingt-ans-sabot-paquet span:nth-child(1) {
+  transform: translate(-4px, 4px) rotate(-4deg);
+}
+
+.vingt-ans-sabot-paquet span:nth-child(2) {
+  transform: translate(-2px, 2px) rotate(-2deg);
+}
+
+.vingt-ans-pot {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  min-width: 80px;
+  padding-bottom: 4px;
+}
+
+.vingt-ans-pot-final {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.vingt-ans-gain .jeton {
+  animation-delay: calc(1.05s + var(--position) * 0.04s);
+}
+
+/* La frise 2026 → 2046 */
+
+.frise {
+  --couleur-visiteur: var(--carton);
+  --couleur-mer: #5f9592;
+  position: relative;
+  margin: 14px 0 0;
+  padding: 30px 0 52px;
+}
+
+.frise-piste {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(251, 249, 244, 0.16);
+}
+
+.frise-mer {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: var(--limite);
+  right: 0;
+  border-left: 2px solid var(--laiton-clair);
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(
+    120deg,
+    rgba(95, 149, 146, 0.85) 0 5px,
+    rgba(95, 149, 146, 0.35) 5px 10px
+  );
+  background-size: 40px 100%;
+  animation: mer-qui-ondule 2.4s linear infinite;
+}
+
+.frise-remplissage {
+  position: absolute;
+  left: 0;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.frise-remplissage-visiteur {
+  top: 0;
+  height: 8px;
+  width: var(--avancee-visiteur);
+  background: var(--couleur-visiteur);
+  box-shadow: 0 0 8px rgba(251, 249, 244, 0.4);
+}
+
+.frise-remplissage-visiteur::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--tapis);
+  border-radius: 50%;
+  background: var(--couleur-visiteur);
+  transition: background 0.4s;
+}
+
+.frise-visiteur-proche {
+  --couleur-visiteur: #e07a6f;
+}
+
+.frise-remplissage-banque {
+  top: -7px;
+  height: 3px;
+  width: var(--avancee-banque);
+  background: var(--laiton);
+}
+
+.frise-jalon {
+  position: absolute;
+  top: 1px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--tapis);
+}
+
+.frise-graduations {
+  position: relative;
+  height: 0;
+}
+
+.frise-graduation {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(251, 249, 244, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.frise-graduation:first-child {
+  transform: none;
+}
+
+.frise-graduation-limite {
+  font-weight: 600;
+  color: var(--laiton-clair);
+}
+
+.frise-graduation-mer {
+  font-style: italic;
+  color: #a9cfcc;
+}
+
+.frise-repere {
+  position: absolute;
+  left: var(--avancee-visiteur);
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--carton);
+  color: var(--encre);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(calc(var(--avancee-visiteur) * -1));
+  transition:
+    left 0.6s cubic-bezier(0.3, 0.7, 0.3, 1),
+    transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1),
+    background 0.4s,
+    color 0.4s;
+}
+
+.frise-repere-visiteur {
+  bottom: 0;
+}
+
+.frise-repere-banque {
+  top: 0;
+  left: var(--avancee-banque);
+  transform: translateX(calc(var(--avancee-banque) * -1));
+  background: var(--laiton);
+  color: var(--encre);
+}
+
+.frise-repere-proche {
+  background: #d9a19a;
+  color: var(--encre);
+}
+
+.frise-repere-depasse {
+  background: var(--rouge);
+  color: #fff;
+}
+
+.frise-repere-proche::before {
+  content: '⚠ ';
+}
+
+.frise-repere-depasse::before {
+  content: '✗ ';
+}
+
+.vingt-ans-vague {
+  position: absolute;
+  left: -30px;
+  bottom: 0;
+  width: calc(100% + 60px);
+  height: 58%;
+  pointer-events: none;
+  animation:
+    vague-qui-monte 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) 0.3s backwards,
+    vague-qui-balance 2.4s ease-in-out 1.2s infinite alternate;
+}
+
+.vingt-ans-vague-eau {
+  fill: rgba(95, 149, 146, 0.5);
+}
+
+.vingt-ans-vague-crete {
+  fill: none;
+  stroke: #cfe5e2;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+@keyframes mer-qui-ondule {
+  to {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes vague-qui-monte {
+  from {
+    height: 0;
+  }
+}
+
+@keyframes vague-qui-balance {
+  to {
+    transform: translateX(24px);
+  }
+}
+
+/* Les règles, repliées une fois la partie lancée */
+
+.vingt-ans-regles .texte {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* Sous la table */
+
+.vingt-ans-solde {
+  margin-bottom: 0;
+}
+
+.vingt-ans-jeu .etiquette {
+  margin: 14px 0 8px;
+}
+
+.vingt-ans-etiquette {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--laiton);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: apparition 0.4s ease-out;
+}
+
+.vingt-ans-etiquette-annee {
+  font-family: var(--police-titres);
+  font-size: 19px;
+}
+
+.vingt-ans-bouton-conseil {
+  width: 100%;
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+.vingt-ans-bouton-conseil:hover:not(:disabled) {
+  background: var(--vert);
+  color: var(--papier);
+}
+
+.vingt-ans-conseil {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--vert);
+  background: #fff;
+  font-size: 14px;
+  animation: conseil-qui-arrive 0.4s ease-out;
+}
+
+.vingt-ans-conseil-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 14px;
+}
+
+.vingt-ans-jauge .jauge-du-casino-remplissage {
+  background: var(--vert);
+}
+
+.vingt-ans-conseil .remarque {
+  margin-top: 0;
+  font-size: 12px;
+}
+
+.vingt-ans-recommandation {
+  font-family: var(--police-titres);
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+@keyframes conseil-qui-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.vingt-ans-appris {
+  padding-top: 12px;
+  border-top: 1px solid var(--filet);
+  font-size: 14px;
+}
+
+.vingt-ans-mise {
+  margin-bottom: 4px;
+}
+
+.vingt-ans-mise-jetons {
+  align-self: flex-end;
+  margin-left: 10px;
+}
+
+.vingt-ans-mise-jetons .pile-de-jetons-empilement {
+  height: 40px;
+}
+
+/* Sur un écran peu haut, la table se resserre */
+
+@media (max-height: 820px) {
+  .vingt-ans-tapis {
+    padding: 16px 20px 14px;
+  }
+
+  .vingt-ans-tapis .carte-de-jeu {
+    --hauteur-carte: 126px;
+  }
+
+  .vingt-ans-tapis .carte-de-jeu-recto {
+    padding: 8px 10px;
+  }
+
+  .vingt-ans-cartes {
+    min-height: 126px;
+  }
+
+  .vingt-ans-emplacement span {
+    height: 126px;
+  }
+
+  .vingt-ans-recto {
+    gap: 3px;
+    padding: 4px 0;
+  }
+
+  .vingt-ans-recto-voile {
+    margin: -8px -10px;
+    padding: 16px 10px;
+  }
+
+  .vingt-ans-recto-titre {
+    font-size: 14px;
+  }
+
+  .vingt-ans-recto-annee {
+    font-size: 30px;
+  }
+
+  .vingt-ans-sabot-paquet {
+    width: 40px;
+    height: 52px;
+  }
+
+  .frise {
+    margin-top: 10px;
+    padding: 26px 0 44px;
+  }
+
+  .vingt-ans-frise-texte {
+    margin: 6px 0;
+  }
+}
+
+/* Accessibilité */
+
+.contraste-eleve .frise-graduation,
+.contraste-eleve .frise-graduation-mer {
+  color: #fff;
+}
+
+.contraste-eleve .frise-piste {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.contraste-eleve .vingt-ans-recto-valeur,
+.contraste-eleve .vingt-ans-coin {
+  color: var(--encre);
+}
+
+html.mouvements-reduits .frise *,
+html.mouvements-reduits .vingt-ans-vague,
+html.mouvements-reduits .vingt-ans-etiquette,
+html.mouvements-reduits .vingt-ans-conseil {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frise *,
+  .vingt-ans-vague,
+  .vingt-ans-etiquette,
+  .vingt-ans-conseil {
+    animation: none !important;
+    transition: none !important;
+  }
+}

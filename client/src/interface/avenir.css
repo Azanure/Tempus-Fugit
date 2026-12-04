@@ -1,0 +1,97 @@
+/* Pendant le voyage, le pupitre s'élargit pour que la prochaine invention tienne sans défiler */
+@media (min-width: 1000px) {
+  .panneau-cote:has(> .avenir-progression) {
+    width: min(480px, calc((100vw - 48px) / var(--echelle-texte)));
+  }
+}
+
+.avenir-progression {
+  position: relative;
+  height: 6px;
+  margin: 16px 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--filet);
+}
+
+.avenir-progression-barre {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--vert), #3f7a66);
+  transition: width 0.9s var(--courbe-sortie);
+  animation: avenir-remplissage 1.2s var(--courbe-sortie) 0.25s backwards;
+}
+
+.avenir-progression-barre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  translate: -100% 0;
+  animation: reflet 2.4s ease-in-out 1.4s infinite;
+}
+
+.avenir-carte {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--filet);
+  border-top: 2px solid var(--vert);
+  background: var(--papier-clair);
+  transition:
+    transform 0.35s var(--courbe-sortie),
+    box-shadow 0.35s var(--courbe-sortie);
+}
+
+.avenir-carte:hover,
+.avenir-carte:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-haute);
+}
+
+.avenir-carte h3 {
+  margin: 4px 0 8px;
+  font-family: var(--police-titres);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.avenir-legende {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 26px;
+  border: 1px solid var(--verre-bord);
+  background: var(--verre);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: var(--ombre-haute);
+  font-family: var(--police-titres);
+  font-size: 1.6rem;
+  pointer-events: none;
+  zoom: var(--echelle-texte);
+  animation: entree-action 0.7s var(--courbe-sortie);
+}
+
+.avenir-legende .sur-titre {
+  margin-right: 12px;
+  font-family: var(--police-texte);
+}
+
+.contraste-eleve .avenir-legende {
+  border-color: var(--encre);
+  background: var(--papier);
+  backdrop-filter: none;
+}
+
+.contraste-eleve .avenir-carte {
+  border-color: var(--encre);
+}
+
+@keyframes avenir-remplissage {
+  from {
+    width: 0;
+  }
+}

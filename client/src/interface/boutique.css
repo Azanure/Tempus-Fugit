@@ -1,0 +1,659 @@
+/* Boutique du gardien */
+
+/* Sur un écran large : le gardien à gauche, l'atelier de style à droite */
+@media (min-width: 1000px) {
+  .panneau-cote:has(> .boutique) {
+    width: min(960px, calc((100vw - 48px) / var(--echelle-texte)));
+  }
+
+  .boutique-rayon {
+    min-height: 420px;
+  }
+
+  .boutique {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    column-gap: 34px;
+    align-items: start;
+  }
+}
+
+.boutique-replique {
+  margin-bottom: 14px;
+  font-family: var(--police-titres);
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+@media (max-height: 820px) {
+  .boutique-replique {
+    font-size: 20px;
+  }
+}
+
+.boutique-promesse {
+  margin-bottom: 4px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--vert);
+  background: linear-gradient(90deg, var(--vert-pale), transparent 80%);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--encre-douce);
+}
+
+.boutique-solde {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--gris);
+}
+
+.boutique-solde strong {
+  font-family: var(--police-titres);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--encre);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Les rayons */
+
+.boutique-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.boutique-onglet {
+  appearance: none;
+  position: relative;
+  padding: 6px 9px 8px;
+  border: none;
+  background: none;
+  font-family: var(--police-texte);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--gris);
+  cursor: pointer;
+  transition: color var(--duree-courte);
+}
+
+.boutique-onglet::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  bottom: -1px;
+  left: 9px;
+  height: 2px;
+  background: var(--rouge);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--courbe-sortie);
+}
+
+.boutique-onglet:hover,
+.boutique-onglet[aria-selected='true'] {
+  color: var(--encre);
+}
+
+.boutique-onglet[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.boutique-consigne {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--gris);
+}
+
+.boutique-cartes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+.boutique-rayon:has(.apercu-boussole) .boutique-cartes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.boutique-carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px 10px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  transition:
+    transform 0.35s var(--courbe-sortie),
+    box-shadow 0.35s var(--courbe-sortie),
+    border-color 0.35s;
+  animation: entree-contenu 0.5s var(--courbe-sortie) backwards;
+}
+
+.boutique-carte:nth-child(2) { animation-delay: 50ms; }
+.boutique-carte:nth-child(3) { animation-delay: 100ms; }
+.boutique-carte:nth-child(4) { animation-delay: 150ms; }
+.boutique-carte:nth-child(n + 5) { animation-delay: 200ms; }
+
+.boutique-carte:hover,
+.boutique-carte:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--gris-clair);
+  box-shadow: var(--ombre-haute);
+}
+
+.boutique-carte-installee {
+  border-color: var(--encre);
+  box-shadow: inset 0 0 0 1px var(--encre);
+}
+
+.boutique-nom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.boutique-prix {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+.boutique-description {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--gris);
+}
+
+.boutique-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.boutique-bouton {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.boutique-bouton:disabled {
+  border-style: dashed;
+}
+
+.boutique-installe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vert);
+  animation: installe 0.5s var(--courbe-ressort);
+}
+
+.boutique-installe::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--vert);
+  font-size: 11px;
+  color: var(--papier-clair);
+}
+
+.boutique-actions .bouton-discret {
+  padding: 6px 0;
+}
+
+/* Un article vient d'arriver : un reflet doré passe sur sa carte */
+
+.boutique-carte-arrivee {
+  animation: carte-acquise 1.1s var(--courbe-sortie);
+}
+
+.boutique-carte-arrivee .boutique-apercu::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 236, 190, 0.85) 50%, transparent 70%);
+  translate: -110% 0;
+  animation: reflet 1s var(--courbe-sortie) 0.15s;
+}
+
+.boutique-message {
+  font-style: italic;
+  animation: entree-contenu 0.5s var(--courbe-sortie);
+}
+
+/* L'accueil */
+
+.boutique-portes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.boutique-portes .bouton {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.boutique-portes .bouton:first-child {
+  grid-column: 1 / -1;
+}
+
+.boutique-indices {
+  list-style: none;
+  border-top: 1px solid var(--filet);
+}
+
+.boutique-indices li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.boutique-indices .boutique-nom {
+  display: block;
+}
+
+.boutique-carnet {
+  margin-top: 18px;
+}
+
+.boutique-carnet .boutique-indices li:last-child {
+  border-bottom: none;
+}
+
+.contraste-eleve .boutique-carte {
+  border-color: var(--encre);
+}
+
+/* L'essai : la boutique s'efface, un bandeau compte les secondes */
+
+.boutique-essai {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  width: min(540px, calc((100vw - 32px) / var(--echelle-texte)));
+  padding: 18px 22px 14px;
+  border-top: 2px solid var(--encre);
+  background: linear-gradient(180deg, var(--papier-clair), var(--papier));
+  box-shadow: var(--ombre-panneau);
+  translate: -50% 0;
+  zoom: var(--echelle-texte);
+  animation: entree-essai 0.55s var(--courbe-sortie) backwards;
+}
+
+.boutique-essai-tete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.boutique-essai-tete .boutique-apercu {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  margin: 0;
+}
+
+.boutique-essai .sur-titre {
+  margin-bottom: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.boutique-essai-nom {
+  font-family: var(--police-titres);
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.boutique-essai-temps {
+  display: block;
+  height: 2px;
+  margin: 14px 0 10px;
+  background: var(--filet);
+}
+
+.boutique-essai-temps > span {
+  display: block;
+  height: 100%;
+  background: var(--rouge);
+  transform-origin: left;
+  transform: scaleX(var(--part));
+  transition: transform 1s linear;
+}
+
+.boutique-essai-conseil {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.boutique-essai .erreur {
+  margin-top: 0;
+}
+
+.boutique-essai-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.boutique-essai-actions .bouton-principal {
+  width: auto;
+  margin: 0;
+  padding: 11px 22px;
+}
+
+.contraste-eleve .boutique-essai {
+  border: 2px solid var(--encre);
+  background: var(--papier);
+}
+
+@keyframes entree-essai {
+  from {
+    opacity: 0;
+    translate: -50% 24px;
+  }
+}
+
+@keyframes carte-acquise {
+  0% {
+    box-shadow: 0 0 0 0 rgba(205, 176, 122, 0.7);
+    transform: scale(0.97);
+  }
+  40% {
+    box-shadow: 0 0 0 6px rgba(205, 176, 122, 0.35);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(205, 176, 122, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes installe {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* Les aperçus : chaque article se reconnaît d'un coup d'œil */
+
+.boutique-apercu {
+  position: relative;
+  display: block;
+  height: 44px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(30, 28, 24, 0.12);
+  background: var(--filet);
+}
+
+.boutique-rayon:has(.apercu-boussole) .boutique-apercu {
+  height: 26px;
+}
+
+.apercu-midi {
+  background:
+    radial-gradient(circle at 74% 30%, #fffdf4 0 7px, rgba(255, 250, 230, 0.6) 9px, transparent 20px),
+    linear-gradient(180deg, #7fb0db, #cfe3ef 62%, #ece6d8 63%, #f4f0e6);
+}
+
+.apercu-aube {
+  background:
+    radial-gradient(circle at 22% 66%, #fff6dc 0 6px, rgba(255, 214, 150, 0.7) 9px, transparent 26px),
+    linear-gradient(180deg, #5d7196, #e7a273 55%, #f8d5a8 64%, #f2e3cf);
+}
+
+.apercu-crepuscule {
+  background:
+    radial-gradient(circle at 78% 70%, #ffe1b0 0 5px, rgba(255, 140, 90, 0.7) 8px, transparent 24px),
+    linear-gradient(180deg, #2f2f5c, #a8587c 50%, #f19567 68%, #6e4f57);
+}
+
+.apercu-nuit {
+  background:
+    radial-gradient(circle at 80% 32%, #f1ece0 0 5px, transparent 6px),
+    radial-gradient(circle at 15% 25%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 34% 55%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 52% 20%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 63% 48%, #dfe6ff 0 1px, transparent 1.5px),
+    radial-gradient(circle at 92% 66%, #fff 0 1px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 100%, rgba(255, 200, 130, 0.5), transparent 45%),
+    linear-gradient(180deg, #060a18, #16264a);
+}
+
+.apercu-marbre-blanc {
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(150, 140, 125, 0.25) 41%, transparent 43%),
+    linear-gradient(90deg, transparent 49.5%, rgba(120, 112, 100, 0.35) 49.5% 50.5%, transparent 50.5%),
+    #efede6;
+}
+
+.apercu-terrazzo {
+  background:
+    radial-gradient(circle at 12% 30%, #b8644b 0 3px, transparent 3.5px),
+    radial-gradient(circle at 30% 70%, #8ea28a 0 4px, transparent 4.5px),
+    radial-gradient(circle at 46% 28%, #5c6672 0 2px, transparent 2.5px),
+    radial-gradient(circle at 60% 64%, #d59c55 0 3px, transparent 3.5px),
+    radial-gradient(circle at 74% 34%, #2b2a28 0 2px, transparent 2.5px),
+    radial-gradient(circle at 88% 72%, #c98f86 0 4px, transparent 4.5px),
+    radial-gradient(circle at 20% 88%, #d59c55 0 2px, transparent 2.5px),
+    #e8e3d8;
+  background-size: 64px 44px;
+}
+
+.apercu-chevrons {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 21px, rgba(40, 24, 12, 0.55) 21px 22px),
+    repeating-linear-gradient(45deg, #a8743f 0 6px, #c18b56 6px 12px, #94623a 12px 18px);
+}
+
+.apercu-marbre-noir {
+  background:
+    linear-gradient(120deg, transparent 38%, rgba(235, 235, 240, 0.35) 39%, transparent 40.5%),
+    linear-gradient(160deg, transparent 60%, rgba(214, 180, 120, 0.4) 61%, transparent 62%),
+    linear-gradient(90deg, transparent 49.5%, #000 49.5% 50.5%, transparent 50.5%),
+    #1d1d20;
+}
+
+.apercu-or,
+.apercu-cuivre,
+.apercu-vert-de-gris,
+.apercu-argent {
+  background: linear-gradient(115deg, var(--metal-sombre), var(--metal-clair) 42%, var(--metal) 58%, var(--metal-sombre));
+}
+
+.apercu-or {
+  --metal: #b39b6e;
+  --metal-clair: #f0dca8;
+  --metal-sombre: #6e5a35;
+}
+
+.apercu-cuivre {
+  --metal: #c07a55;
+  --metal-clair: #f3bc97;
+  --metal-sombre: #6e3a22;
+}
+
+.apercu-vert-de-gris {
+  --metal: #6f9a87;
+  --metal-clair: #b5d6c5;
+  --metal-sombre: #3c5c50;
+}
+
+.apercu-argent {
+  --metal: #c4c8cd;
+  --metal-clair: #ffffff;
+  --metal-sombre: #7d828a;
+}
+
+.apercu-jardin {
+  background:
+    radial-gradient(ellipse 18px 10px at 22% 42%, #4d7444 60%, transparent 62%),
+    radial-gradient(ellipse 16px 9px at 36% 30%, #5e8650 60%, transparent 62%),
+    radial-gradient(ellipse 20px 11px at 70% 38%, #476c3e 60%, transparent 62%),
+    radial-gradient(ellipse 15px 9px at 82% 26%, #5e8650 60%, transparent 62%),
+    linear-gradient(90deg, transparent 27%, #8b7356 27% 30%, transparent 30% 74%, #8b7356 74% 77%, transparent 77%),
+    linear-gradient(180deg, #f4f1ea 70%, #e3ded2 70%);
+}
+
+.apercu-tapis-rouge {
+  background:
+    linear-gradient(90deg, transparent 34%, #b39b6e 34% 36%, #7d1820 36% 64%, #b39b6e 64% 66%, transparent 66%),
+    #efede6;
+}
+
+.apercu-lustres {
+  background:
+    radial-gradient(circle at 50% 46%, #fff0d0 0 3px, rgba(255, 210, 150, 0.6) 6px, transparent 20px),
+    radial-gradient(circle at 30% 56%, #fff0d0 0 2px, transparent 8px),
+    radial-gradient(circle at 70% 56%, #fff0d0 0 2px, transparent 8px),
+    linear-gradient(90deg, transparent 49.6%, #b39b6e 49.6% 50.4%, transparent 50.4%) 0 0 / 100% 40% no-repeat,
+    linear-gradient(180deg, #3a3029, #1f1a16);
+}
+
+.apercu-poussiere {
+  background:
+    radial-gradient(circle at 20% 30%, #ffe3a6 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 45% 60%, #ffe3a6 0 1px, transparent 2px),
+    radial-gradient(circle at 60% 25%, #ffe3a6 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 55%, #d8ff8a 0 2px, rgba(216, 255, 138, 0.4) 3px, transparent 6px),
+    radial-gradient(circle at 35% 85%, #ffe3a6 0 1px, transparent 2px),
+    linear-gradient(115deg, transparent 20%, rgba(255, 230, 170, 0.35) 40% 55%, transparent 75%),
+    #3a3328;
+}
+
+.apercu-souffle {
+  background:
+    repeating-radial-gradient(ellipse at 50% 160%, transparent 0 8px, rgba(255, 255, 255, 0.22) 8px 9.5px),
+    linear-gradient(180deg, #4f6f7a, #2b4a55);
+}
+
+.apercu-papier,
+.apercu-tapis-vert,
+.apercu-ambre,
+.apercu-maree {
+  background:
+    linear-gradient(var(--theme-encre), var(--theme-encre)) 14px 12px / 44% 3px no-repeat,
+    linear-gradient(var(--theme-gris), var(--theme-gris)) 14px 21px / 62% 2px no-repeat,
+    linear-gradient(var(--theme-gris), var(--theme-gris)) 14px 28px / 50% 2px no-repeat,
+    linear-gradient(var(--theme-accent), var(--theme-accent)) 0 0 / 100% 3px no-repeat,
+    var(--theme-papier);
+}
+
+.apercu-papier {
+  --theme-papier: #f6f4ef;
+  --theme-encre: #1d1d1b;
+  --theme-gris: #a39e94;
+  --theme-accent: #8c3a32;
+}
+
+.apercu-tapis-vert {
+  --theme-papier: #1b392e;
+  --theme-encre: #f3ead2;
+  --theme-gris: #8ea395;
+  --theme-accent: #cdb07a;
+}
+
+.apercu-ambre {
+  --theme-papier: #15130f;
+  --theme-encre: #ffc55c;
+  --theme-gris: #7f6a45;
+  --theme-accent: #ffc55c;
+}
+
+.apercu-maree {
+  --theme-papier: #edf3f4;
+  --theme-encre: #0f2a36;
+  --theme-gris: #8aa0a8;
+  --theme-accent: #1d5d69;
+}
+
+.apercu-boussole {
+  background:
+    radial-gradient(circle at 50% 50%, #ffd38f 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, transparent 0 8px, #b39b6e 8px 9px, transparent 10px),
+    #2a2622;
+}
+
+.apercu-portes-du-temps {
+  background:
+    radial-gradient(ellipse 10px 14px at 50% 100%, #fff3dc 0 90%, transparent 95%),
+    linear-gradient(180deg, #5b4a3a, #2b2622);
+}
+
+.apercu-indice {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 5px, rgba(29, 29, 27, 0.18) 5px 6px),
+    #f4efe2;
+}
+
+.apercu-motif-maree {
+  background:
+    repeating-radial-gradient(circle at 50% 160%, transparent 0 10px, rgba(255, 255, 255, 0.07) 10px 12px),
+    linear-gradient(160deg, #1f4f5c, #163a46);
+}
+
+.apercu-motif-or {
+  background: linear-gradient(135deg, #f3dc95, #d4ad52 55%, #f0d78c);
+}
+
+.apercu-motif-archive {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.04) 3px 4px),
+    #1d1d1b;
+}
+
+/* Motifs du billet, dans le HUD */
+
+.hud-billets.motif-maree {
+  background:
+    repeating-radial-gradient(circle at 50% 160%, transparent 0 10px, rgba(255, 255, 255, 0.07) 10px 12px),
+    linear-gradient(160deg, #1f4f5c, #163a46);
+  color: #f6f4ef;
+}
+
+.hud-billets.motif-or {
+  background: linear-gradient(135deg, #f3dc95, #d4ad52 55%, #f0d78c);
+  box-shadow: inset 0 0 0 1px rgba(120, 88, 20, 0.45);
+  color: #2a2110;
+}
+
+.hud-billets.motif-archive {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.04) 3px 4px),
+    #1d1d1b;
+  box-shadow: inset 0 0 0 1px #4a473f;
+  color: #ece6d6;
+}
+
+.hud-billets.motif-archive .hud-nombre {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 18px;
+}
+

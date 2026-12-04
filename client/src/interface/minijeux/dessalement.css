@@ -1,0 +1,145 @@
+.dessalement-atelier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+}
+
+.dessalement-reglages {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dessalement-titre {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.dessalement-reglage,
+.dessalement-jauge {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 58px;
+}
+
+.dessalement-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.dessalement-nom {
+  font-weight: 500;
+}
+
+.dessalement-valeur {
+  font-variant-numeric: tabular-nums;
+  color: var(--encre-douce);
+}
+
+.dessalement-valeur.bon {
+  color: var(--vert);
+}
+
+.dessalement-valeur.bas,
+.dessalement-valeur.haut {
+  color: var(--rouge);
+}
+
+.dessalement-sens {
+  font-size: 12px;
+}
+
+.dessalement-reglage input {
+  width: 100%;
+  margin: 2px 0;
+  accent-color: var(--or-sombre);
+  cursor: pointer;
+}
+
+.dessalement-reglage input[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dessalement-reglage input:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.dessalement-effets {
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.dessalement-barre {
+  position: relative;
+  display: block;
+  height: 14px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--filet);
+}
+
+.dessalement-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vert) 35%, var(--papier-clair));
+  outline: 1px solid var(--vert);
+}
+
+.dessalement-repere {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  translate: 0 -50%;
+  border: 1px solid var(--gris-clair);
+  border-radius: 50%;
+  background: var(--papier-clair);
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  color: var(--gris);
+  transition: left var(--duree) var(--courbe-sortie);
+}
+
+.dessalement-repere.dernier {
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-color: var(--or-sombre);
+  background: var(--or);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--encre);
+}
+
+.contraste-eleve .dessalement-atelier,
+.contraste-eleve .dessalement-repere {
+  border-color: var(--encre);
+}
+
+.contraste-eleve :is(.dessalement-titre, .dessalement-effets, .dessalement-repere) {
+  color: var(--encre);
+}
+
+.contraste-eleve .dessalement-barre {
+  outline: 1px solid var(--encre);
+}

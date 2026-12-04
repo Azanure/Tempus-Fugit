@@ -1,0 +1,109 @@
+.activite {
+  margin-top: 26px;
+  scroll-margin: 24px;
+}
+
+.activite-ouvrir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 12px 18px;
+  text-align: left;
+}
+
+.activite-ouvrir[aria-expanded='true'] {
+  border-bottom-color: var(--filet);
+}
+
+.activite-signe {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  transition: rotate 0.4s var(--courbe-ressort);
+}
+
+.activite-signe::before,
+.activite-signe::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: rotate 0.4s var(--courbe-ressort);
+}
+
+.activite-signe::after {
+  rotate: 90deg;
+}
+
+.activite-ouvrir[aria-expanded='true'] .activite-signe {
+  rotate: 180deg;
+}
+
+.activite-ouvrir[aria-expanded='true'] .activite-signe::after {
+  rotate: 0deg;
+}
+
+.activite-contenu {
+  padding: 14px 18px 6px;
+  border: 1px solid var(--filet);
+  border-top: none;
+  background: var(--papier-clair);
+  animation: entree-contenu 0.45s var(--courbe-sortie);
+}
+
+.activite-etat {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.activite-jauge {
+  margin-bottom: 20px;
+}
+
+/* Résultat du mini-jeu */
+
+.activite-verdict-final {
+  margin-bottom: 14px;
+}
+
+.activite-verdict-final.reussi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  border: 1px solid rgba(47, 91, 76, 0.3);
+  background: var(--vert-pale);
+  animation: entree-contenu 0.5s var(--courbe-sortie);
+}
+
+.activite-verdict-final .coche-animee {
+  width: 42px;
+  height: 42px;
+}
+
+.activite-verdict-final.reussi .gagne {
+  margin-bottom: 0;
+}
+
+.activite-verdict-final.reussi .activite-bonus {
+  margin-bottom: 0;
+}
+
+.activite-bonus {
+  padding: 3px 14px;
+  font-size: 17px;
+  letter-spacing: 0;
+  animation: entree-contenu 0.5s var(--courbe-ressort) 0.8s backwards;
+}
+
+.contraste-eleve .activite-contenu {
+  border-color: var(--encre);
+}

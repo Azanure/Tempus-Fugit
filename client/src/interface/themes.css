@@ -1,0 +1,155 @@
+/* Thèmes de l'interface, achetés à la boutique.
+   Le contraste élevé passe toujours avant : aucun thème ne s'applique quand il est actif. */
+
+html.theme-maree:not(.contraste-eleve) {
+  --papier: #edf3f4;
+  --papier-voile: rgba(237, 243, 244, 0.9);
+  --papier-clair: #f7fafb;
+  --encre: #0f2a36;
+  --encre-douce: #26424e;
+  --gris: #4c636d;
+  --gris-clair: #8aa0a8;
+  --filet: #c8d6da;
+  --rouge: #9b3b30;
+  --rouge-pale: #f5e4e0;
+  --vert: #1d5d69;
+  --vert-pale: #dcebee;
+  --verre: rgba(239, 246, 247, 0.76);
+}
+
+html.theme-tapis-vert:not(.contraste-eleve) {
+  --papier: #1b392e;
+  --papier-voile: rgba(27, 57, 46, 0.92);
+  --papier-clair: #21443a;
+  --encre: #f3ead2;
+  --encre-douce: #e3d9be;
+  --gris: #b8c5b4;
+  --gris-clair: #8ea395;
+  --filet: #3e6152;
+  --rouge: #eb9483;
+  --rouge-pale: #4a2e29;
+  --vert: #a9d8bb;
+  --vert-pale: #2a4d40;
+  --verre: rgba(27, 57, 46, 0.8);
+  --verre-bord: rgba(226, 201, 147, 0.3);
+}
+
+html.theme-ambre:not(.contraste-eleve) {
+  --papier: #15130f;
+  --papier-voile: rgba(21, 19, 15, 0.93);
+  --papier-clair: #1e1a14;
+  --encre: #ffc55c;
+  --encre-douce: #efb758;
+  --gris: #bb9858;
+  --gris-clair: #7f6a45;
+  --filet: #3d3425;
+  --rouge: #ff8566;
+  --rouge-pale: #3a1f18;
+  --vert: #a6d68f;
+  --vert-pale: #1f2a18;
+  --verre: rgba(21, 19, 15, 0.82);
+  --verre-bord: rgba(255, 197, 92, 0.25);
+}
+
+/* Les thèmes sombres : quelques fonds étaient blancs en dur */
+
+html.theme-sombre:not(.contraste-eleve) {
+  --ombre-douce: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px -6px rgba(0, 0, 0, 0.5);
+  --ombre-haute: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+  --ombre-panneau: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 50px -14px rgba(0, 0, 0, 0.6), 0 70px 120px -40px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+html.theme-sombre:not(.contraste-eleve) kbd {
+  background: var(--papier-clair);
+  box-shadow: none;
+}
+
+html.theme-sombre:not(.contraste-eleve) .bouton-principal:hover:not(:disabled) {
+  background: var(--encre-douce);
+}
+
+html.theme-sombre:not(.contraste-eleve) .reglage-choix label {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+html.theme-sombre:not(.contraste-eleve) :is(
+    .reglage-choix label:has(input:checked),
+    .symbole-devoilee,
+    .resultat-de-manche,
+    .vingt-ans-etiquette,
+    .vingt-ans-conseil
+  ) {
+  background: var(--papier-clair);
+}
+
+html.theme-sombre:not(.contraste-eleve) .fiche-voile {
+  background: repeating-linear-gradient(96deg, var(--papier-clair) 0, var(--papier) 34px, var(--papier-clair) 68px);
+}
+
+html.theme-sombre:not(.contraste-eleve) .menu-principal {
+  background:
+    radial-gradient(ellipse 90% 120% at 75% 50%, transparent 45%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(90deg, var(--papier) 0%, var(--papier-voile) 42%, transparent 100%);
+}
+
+/* Les objets du casino gardent leurs couleurs : cartes, tapis, roue, frise */
+
+html.theme-sombre:not(.contraste-eleve) :is(.tapis-de-jeu, .carte-de-jeu, .roue-tapis, .roue-mini, .frise) {
+  --papier: #f6f4ef;
+  --papier-clair: #fbfaf7;
+  --encre: #1d1d1b;
+  --encre-douce: #3b3935;
+  --gris: #6e6a62;
+  --filet: #dcd7cc;
+  --rouge: #8c3a32;
+  --vert: #2f5b4c;
+}
+
+html.theme-sombre:not(.contraste-eleve) .case-rouge {
+  background: #8c3a32;
+}
+
+html.theme-sombre:not(.contraste-eleve) .case-vert {
+  background: #2f5b4c;
+}
+
+html.theme-sombre:not(.contraste-eleve) .tapis-de-jeu {
+  color: var(--papier);
+}
+
+/* Ambre d'ARCHIVE : des lettres de terminal qui luisent un peu */
+
+html.theme-ambre:not(.contraste-eleve) :is(.sur-titre, .etiquette, .hud-nombre) {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+html.theme-ambre:not(.contraste-eleve) :is(.panneau h2, .hud-nombre) {
+  text-shadow: 0 0 14px rgba(255, 197, 92, 0.35);
+}
+
+html.theme-ambre:not(.contraste-eleve) .panneau {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 197, 92, 0.025) 3px 4px),
+    linear-gradient(180deg, var(--papier-clair), var(--papier) 220px);
+}
+
+/* Tapis vert : le liseré de laiton du casino en haut des panneaux */
+
+html.theme-tapis-vert:not(.contraste-eleve) .panneau {
+  border-top-color: #cdb07a;
+  background:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 4px),
+    linear-gradient(180deg, var(--papier-clair), var(--papier) 220px);
+}
+
+html.theme-tapis-vert:not(.contraste-eleve) :is(.panneau > h2, .panneau-colonne > h2)::after {
+  background: #cdb07a;
+}
+
+/* Marée : un filet bleu sous les titres */
+
+html.theme-maree:not(.contraste-eleve) :is(.panneau > h2, .panneau-colonne > h2)::after {
+  background: var(--vert);
+}

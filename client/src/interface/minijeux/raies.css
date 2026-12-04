@@ -1,0 +1,217 @@
+.raies {
+  --raies-nom: 104px;
+  --raies-eau: #3f6f8c;
+  --raies-oxygene: var(--rouge);
+  --raies-methane: var(--vert);
+  --raies-dioxyde: var(--or-sombre);
+}
+
+.raies-reperes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.raies-bouton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.raies-bouton:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.raies-bouton[aria-pressed='true'] {
+  border-color: var(--encre);
+  background: var(--papier);
+}
+
+.raies-bouton[aria-pressed='false'] .raies-echantillon {
+  opacity: 0.35;
+}
+
+.raies-bouton kbd {
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 10.5px;
+}
+
+.raies-echantillon {
+  width: 18px;
+  height: 0;
+  border-top: 3px solid var(--raies-couleur);
+}
+
+.raies-eau {
+  --raies-couleur: var(--raies-eau);
+}
+
+.raies-oxygene {
+  --raies-couleur: var(--raies-oxygene);
+}
+
+.raies-methane {
+  --raies-couleur: var(--raies-methane);
+}
+
+.raies-dioxyde {
+  --raies-couleur: var(--raies-dioxyde);
+}
+
+.raies-oxygene .raies-echantillon {
+  border-top-style: dashed;
+}
+
+.raies-methane .raies-echantillon {
+  border-top-style: dotted;
+}
+
+.raies-dioxyde .raies-echantillon {
+  border-top-style: double;
+  border-top-width: 4px;
+}
+
+.raies-spectres {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.raies-monde {
+  appearance: none;
+  display: grid;
+  grid-template-columns: var(--raies-nom) minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.raies-monde:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.raies-monde[aria-disabled='true'] {
+  cursor: default;
+}
+
+.raies-monde.bon {
+  border-color: var(--vert);
+  background: var(--vert-pale);
+}
+
+.raies-monde.faux {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.raies-nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.raies-nom kbd {
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 10.5px;
+}
+
+.raies-air {
+  width: 100%;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--encre-douce);
+}
+
+.raies-spectre {
+  display: block;
+  width: 100%;
+  height: 34px;
+}
+
+.raies-fond {
+  fill: color-mix(in srgb, var(--or) 18%, var(--papier-clair));
+}
+
+.raies-raie {
+  fill: var(--encre);
+}
+
+.raies-repere {
+  stroke: var(--raies-couleur);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.raies-repere.raies-oxygene {
+  stroke-dasharray: 5 3;
+}
+
+.raies-repere.raies-methane {
+  stroke-dasharray: 2 2;
+}
+
+.raies-repere.raies-dioxyde {
+  stroke-dasharray: 7 2 2 2;
+}
+
+.raies-graduees {
+  position: relative;
+  height: 14px;
+  margin: 0 7px 0 calc(var(--raies-nom) + 15px);
+  font-size: 10.5px;
+  color: var(--gris);
+}
+
+.raies-graduees > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  line-height: 14px;
+}
+
+.raies-graduees > .raies-unite {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.raies-erreurs.trop {
+  color: var(--rouge);
+}
+
+.contraste-eleve .raies-bouton,
+.contraste-eleve .raies-monde {
+  border-color: var(--encre);
+}
+
+.contraste-eleve .raies-graduees,
+.contraste-eleve .raies-air {
+  color: var(--encre);
+}

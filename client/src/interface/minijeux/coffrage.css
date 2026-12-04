@@ -1,0 +1,72 @@
+.coffrage-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: linear-gradient(180deg, var(--papier-clair), var(--papier));
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.coffrage-but {
+  stroke: var(--or);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 4;
+}
+
+.coffrage-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--or-sombre);
+}
+
+.coffrage-sol {
+  fill: var(--filet);
+}
+
+.coffrage-beton {
+  fill: var(--gris-clair);
+  stroke: var(--gris);
+  stroke-width: 1;
+}
+
+.coffrage-beton.fondation {
+  fill: var(--gris);
+}
+
+.coffrage-frais {
+  fill: var(--or-pale);
+  stroke: var(--or-sombre);
+  stroke-width: 2;
+}
+
+.coffrage-chute {
+  fill: var(--gris-clair);
+  stroke: var(--gris);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.coffrage-kilos {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--vert);
+}
+
+.contraste-eleve .coffrage-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .coffrage-beton,
+.contraste-eleve .coffrage-chute {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .coffrage-legende {
+  fill: var(--encre);
+}

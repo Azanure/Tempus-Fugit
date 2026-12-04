@@ -1,0 +1,124 @@
+.prevision-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.prevision-case {
+  cursor: pointer;
+}
+
+.prevision-mer {
+  fill: color-mix(in srgb, var(--vert) 8%, var(--papier-clair));
+  stroke: var(--filet);
+  stroke-width: 0.8;
+}
+
+.prevision-case:hover .prevision-mer {
+  fill: color-mix(in srgb, var(--vert) 15%, var(--papier-clair));
+}
+
+.prevision-terre {
+  fill: color-mix(in srgb, var(--or) 22%, var(--papier-clair));
+  stroke: var(--filet);
+  stroke-width: 0.8;
+}
+
+.prevision-vent {
+  fill: none;
+  stroke: var(--gris-clair);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.prevision-ville {
+  fill: var(--papier-clair);
+  stroke: var(--or-sombre);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.prevision-trace {
+  fill: none;
+  stroke: var(--encre-douce);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.prevision-trace.revelee {
+  stroke: var(--rouge);
+  stroke-dasharray: 5 4;
+}
+
+.prevision-jour {
+  fill: var(--encre-douce);
+  pointer-events: none;
+}
+
+.prevision-tempete {
+  pointer-events: none;
+}
+
+.prevision-tempete circle {
+  fill: var(--rouge-pale);
+  stroke: var(--rouge);
+  stroke-width: 1.5;
+}
+
+.prevision-tempete path {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.prevision-tempete.arrivee circle {
+  fill: var(--rouge);
+}
+
+.prevision-tempete.arrivee path {
+  stroke: var(--papier-clair);
+}
+
+.prevision-curseur {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.prevision-choix {
+  fill: color-mix(in srgb, var(--or) 30%, transparent);
+  stroke: var(--or-sombre);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.prevision-temps-restant {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  transform-origin: left;
+  transform: scaleX(var(--part, 0));
+}
+
+.contraste-eleve .prevision-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve :is(.prevision-mer, .prevision-terre) {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .prevision-vent {
+  stroke: var(--encre);
+}

@@ -1,0 +1,255 @@
+/* La Roue des Marées */
+
+.panneau-cote:has(> .roue-table) {
+  width: min(430px, calc((100vw - 32px) / var(--echelle-texte)));
+}
+
+/* Sur un écran large : la roue à gauche, le tapis des paris à droite */
+@media (min-width: 1000px) {
+  .panneau-cote:has(> .roue-table) {
+    width: min(820px, calc((100vw - 48px) / var(--echelle-texte)));
+  }
+
+  .roue-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .roue-colonne-paris {
+    margin-left: 28px;
+    padding-left: 28px;
+    border-left: 1px solid var(--filet);
+  }
+
+  .roue-colonne-paris > :first-child {
+    margin-top: 0;
+  }
+
+  .roue-tapis {
+    margin-bottom: 0;
+  }
+}
+
+.roue-tapis {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  min-height: 210px;
+}
+
+.roue-mini {
+  position: relative;
+  flex: none;
+  width: 176px;
+  height: 176px;
+  padding: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--laiton-sombre) 0 60%, var(--laiton) 61% 100%);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px var(--laiton-clair);
+}
+
+.roue-mini-plateau {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: rotate(var(--angle));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.roue-mini-plateau-tourne {
+  transition: transform var(--duree-de-rotation) cubic-bezier(0.12, 0.7, 0.18, 1);
+}
+
+.roue-mini-plateau::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from calc(var(--angle-d-une-case) / -2),
+    var(--laiton-clair) 0deg 0.8deg,
+    transparent 0.8deg var(--angle-d-une-case)
+  );
+  mask-image: radial-gradient(circle, transparent 0 38%, #000 39%);
+}
+
+.roue-mini-numero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;
+  margin: -9px 0 0 -11px;
+  font-family: var(--police-titres);
+  font-size: 16px;
+  line-height: 18px;
+  text-align: center;
+  color: #fff;
+  transform: rotate(var(--rotation)) translateY(-66px);
+}
+
+.roue-mini-numero-gagnant {
+  border-radius: 50%;
+  background: var(--carton);
+  color: var(--encre);
+  box-shadow: 0 0 0 2px var(--laiton-clair);
+  animation: numero-gagnant 1s ease-in-out infinite alternate;
+}
+
+.roue-mini-moyeu {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--laiton-clair) 0 18%, transparent 19%),
+    conic-gradient(var(--laiton) 0 25%, var(--laiton-sombre) 0 50%, var(--laiton) 0 75%, var(--laiton-sombre) 0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.roue-mini-repere {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin-left: -9px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 16px solid var(--carton);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes numero-gagnant {
+  to {
+    box-shadow: 0 0 0 4px var(--laiton-clair);
+  }
+}
+
+.roue-pot {
+  display: flex;
+  justify-content: center;
+  min-width: 92px;
+  text-align: center;
+}
+
+.roue-pot .pile-de-jetons-legende {
+  max-width: 110px;
+  white-space: normal;
+}
+
+/* Le tapis des paris */
+
+.roue-paris .case {
+  position: relative;
+  border-radius: 3px;
+  transition:
+    transform 0.12s,
+    box-shadow 0.15s;
+}
+
+.roue-paris .case:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 0 var(--laiton);
+}
+
+.roue-paris .case:focus-visible {
+  outline: 3px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.roue-paris .paris-numeros .case {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 0 4px;
+}
+
+.roue-case-symbole {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.roue-paris .case-choisie {
+  outline: 2px solid var(--laiton);
+  outline-offset: 2px;
+}
+
+.roue-jeton-pose {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--laiton-clair) 0 38%, transparent 40%),
+    repeating-conic-gradient(var(--carton) 0 15deg, var(--laiton) 15deg 45deg);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  animation: jeton-depose 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.3);
+}
+
+@keyframes jeton-depose {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(1.3);
+  }
+}
+
+.roue-legende {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.roue-bouton-passer {
+  width: 100%;
+}
+
+.roue-resultat p {
+  font-family: var(--police-titres);
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.roue-resultat-couleur {
+  font-family: var(--police-texte);
+  font-size: 14px;
+  color: var(--gris);
+}
+
+/* Accessibilité */
+
+.contraste-eleve .roue-paris .case-choisie {
+  outline: 3px solid var(--encre);
+}
+
+html.mouvements-reduits .roue-mini-plateau,
+html.mouvements-reduits .roue-mini-numero-gagnant,
+html.mouvements-reduits .roue-jeton-pose,
+html.mouvements-reduits .roue-paris .case {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.mouvements-reduits .roue-paris .case:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roue-mini-plateau,
+  .roue-mini-numero-gagnant,
+  .roue-jeton-pose,
+  .roue-paris .case {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .roue-paris .case:hover {
+    transform: none;
+  }
+}

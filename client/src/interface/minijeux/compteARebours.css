@@ -1,0 +1,199 @@
+.compte-table {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  height: 210px;
+  padding: 0 10px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  overflow: hidden;
+}
+
+.compte-fusee {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.compte-tour {
+  stroke: var(--gris);
+  stroke-width: 2;
+}
+
+.compte-pas-de-tir {
+  fill: var(--filet);
+}
+
+.compte-vaisseau {
+  transition: transform 1.8s cubic-bezier(0.55, 0, 0.8, 0.4);
+}
+
+.compte-vaisseau.parti {
+  transform: translateY(-260px);
+}
+
+.mouvements-reduits .compte-vaisseau.parti {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compte-vaisseau.parti {
+    transform: none;
+  }
+}
+
+.compte-coque {
+  fill: var(--papier);
+  stroke: var(--encre);
+  stroke-width: 1.5;
+}
+
+.compte-hublot {
+  fill: var(--or-pale);
+  stroke: var(--or-sombre);
+  stroke-width: 1.5;
+}
+
+.compte-aileron,
+.compte-tuyere {
+  fill: var(--rouge);
+}
+
+.compte-flamme {
+  fill: var(--or);
+}
+
+.compte-centre {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.compte-t {
+  font-family: var(--police-titres);
+  font-size: 44px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.compte-libelle {
+  min-height: 2.5em;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+}
+
+.compte-libelle.attente {
+  color: var(--gris);
+  font-weight: 400;
+}
+
+.compte-fleche {
+  min-height: 46px;
+}
+
+.compte-fleche kbd {
+  min-width: 46px;
+  padding: 2px 10px;
+  font-size: 28px;
+  line-height: 1.3;
+  border-color: var(--or-sombre);
+}
+
+.compte-temps {
+  width: 80%;
+}
+
+.compte-temps-restant {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  transform-origin: left;
+  transform: scaleX(var(--part, 0));
+}
+
+.compte-liste {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--gris);
+}
+
+.compte-controle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.3;
+}
+
+.compte-marque {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--gris-clair);
+  border-radius: 50%;
+}
+
+.compte-controle.en-cours {
+  color: var(--encre);
+  font-weight: 500;
+}
+
+.compte-controle.en-cours .compte-marque {
+  border-color: var(--or-sombre);
+  background: var(--or-pale);
+}
+
+.compte-controle.vert {
+  color: var(--vert);
+}
+
+.compte-controle.vert .compte-marque {
+  border-color: var(--vert);
+  background: var(--vert);
+}
+
+.compte-controle.ecart {
+  color: var(--rouge);
+}
+
+.compte-controle.ecart .compte-marque {
+  border-color: var(--rouge);
+  border-radius: 1px;
+}
+
+.compte-ecarts.trop {
+  color: var(--rouge);
+}
+
+.compte-pave {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.compte-touche {
+  min-width: 46px;
+  padding: 7px 10px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.contraste-eleve .compte-table {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .compte-liste,
+.contraste-eleve .compte-libelle.attente {
+  color: var(--encre);
+}

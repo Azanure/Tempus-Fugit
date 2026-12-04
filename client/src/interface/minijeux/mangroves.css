@@ -1,0 +1,128 @@
+.mangroves-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.mangroves-mer {
+  fill: color-mix(in srgb, var(--vert) 22%, var(--papier-clair));
+}
+
+.mangroves-vasiere {
+  fill: color-mix(in srgb, var(--or) 16%, var(--papier));
+}
+
+.mangroves-terre {
+  fill: color-mix(in srgb, var(--vert) 12%, var(--papier));
+}
+
+.mangroves-vague-au-large path {
+  fill: none;
+  stroke: var(--vert);
+  stroke-linecap: round;
+}
+
+.mangroves-vague-au-large text,
+.mangroves-front text {
+  font-family: var(--police-texte);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--encre);
+}
+
+.mangroves-case {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--or-sombre) 30%, transparent);
+  stroke-dasharray: 2 3;
+  cursor: pointer;
+}
+
+.mangroves-case:hover {
+  fill: color-mix(in srgb, var(--vert-pale) 70%, transparent);
+}
+
+.mangroves-curseur {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.mangroves-arbre {
+  pointer-events: none;
+}
+
+.mangroves-racines {
+  fill: none;
+  stroke: var(--or-sombre);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.mangroves-feuillage {
+  fill: var(--vert);
+  opacity: 0.9;
+}
+
+.mangroves-maison path {
+  fill: var(--papier-clair);
+  stroke: var(--encre-douce);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.mangroves-porte {
+  fill: var(--encre-douce);
+}
+
+.mangroves-maison.inondee path {
+  fill: var(--rouge-pale);
+  stroke: var(--rouge);
+}
+
+.mangroves-maison.abri path {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+}
+
+.mangroves-eau {
+  fill: color-mix(in srgb, var(--vert) 45%, transparent);
+}
+
+.mangroves-verdict {
+  font-family: var(--police-texte);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.abri > .mangroves-verdict {
+  fill: var(--vert);
+}
+
+.inondee > .mangroves-verdict {
+  fill: var(--rouge);
+}
+
+.mangroves-front rect {
+  fill: var(--vert);
+}
+
+.contraste-eleve .mangroves-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .mangroves-mer,
+.contraste-eleve .mangroves-vasiere,
+.contraste-eleve .mangroves-terre {
+  fill: #fff;
+  stroke: var(--encre);
+}
+
+.contraste-eleve .mangroves-case {
+  stroke: var(--encre);
+}

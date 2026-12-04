@@ -1,0 +1,136 @@
+.calendrier-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.calendrier-fond {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+}
+
+.calendrier-separation {
+  stroke: var(--filet);
+  stroke-width: 1;
+}
+
+.calendrier-trou {
+  fill: var(--rouge-pale);
+}
+
+.calendrier-trou.ancien {
+  opacity: 0.5;
+}
+
+.calendrier-seuil {
+  stroke: var(--rouge);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 4;
+}
+
+.calendrier-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  fill: var(--gris);
+}
+
+.calendrier-legende.a-droite {
+  text-anchor: end;
+  fill: var(--rouge);
+}
+
+.calendrier-courbe {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.calendrier-courbe.ancienne {
+  stroke: var(--gris-clair);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.calendrier-courbe.precedente {
+  stroke: var(--gris);
+  stroke-width: 1.4;
+  opacity: 0.6;
+}
+
+.calendrier-repere {
+  stroke: var(--vert);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.calendrier-mois {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.calendrier-passage {
+  cursor: pointer;
+}
+
+.calendrier-anneau {
+  fill: none;
+  stroke: none;
+}
+
+.calendrier-bouton {
+  fill: var(--papier-clair);
+  stroke: var(--vert);
+  stroke-width: 1.5;
+  transition: fill var(--duree-courte);
+}
+
+.calendrier-passage path {
+  stroke: var(--vert);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.calendrier-passage:hover .calendrier-bouton {
+  fill: var(--vert-pale);
+}
+
+.calendrier-passage.choisi .calendrier-bouton {
+  fill: var(--vert);
+}
+
+.calendrier-passage.choisi path {
+  stroke: var(--papier-clair);
+}
+
+.calendrier:focus-visible .calendrier-passage.curseur .calendrier-anneau {
+  stroke: var(--encre);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.contraste-eleve .calendrier-scene,
+.contraste-eleve .calendrier-fond {
+  stroke: var(--encre);
+  border-color: var(--encre);
+}
+
+.contraste-eleve .calendrier-scene {
+  background: #fff;
+}
+
+.contraste-eleve .calendrier-mois,
+.contraste-eleve .calendrier-legende {
+  fill: var(--encre);
+}
+
+.contraste-eleve .calendrier-courbe.ancienne {
+  stroke: var(--gris);
+}

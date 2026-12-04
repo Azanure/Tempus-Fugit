@@ -1,0 +1,166 @@
+.balayage-ecran {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+}
+
+.balayage-consigne {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.balayage-mot {
+  display: flex;
+  gap: 6px;
+}
+
+.balayage-lettre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  line-height: 1.1;
+}
+
+.balayage-modele {
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.balayage-ecrite {
+  min-height: 1.1em;
+  width: 100%;
+  border-bottom: 2px solid var(--filet);
+  font-family: var(--police-titres);
+  font-size: 24px;
+  text-align: center;
+  color: var(--encre);
+}
+
+.balayage-lettre.juste .balayage-ecrite {
+  border-bottom-color: var(--or);
+}
+
+.balayage-lettre.fausse .balayage-ecrite {
+  border-bottom-color: var(--rouge);
+  color: var(--rouge);
+}
+
+.balayage-trop {
+  align-self: flex-end;
+  font-family: var(--police-titres);
+  font-size: 24px;
+  color: var(--rouge);
+}
+
+.balayage-grille {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.balayage-ligne {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+.balayage-ligne.allumee {
+  border-color: var(--or);
+  background: var(--or-pale);
+}
+
+.balayage-case {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border: 1px solid var(--filet);
+  border-radius: 3px;
+  background: var(--papier-clair);
+  font-family: var(--police-texte);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--encre);
+}
+
+.balayage-case.effacer {
+  color: var(--rouge);
+}
+
+.balayage-case.allumee {
+  border-color: var(--or-sombre);
+  background: var(--or);
+  color: var(--encre);
+  box-shadow: 0 0 0 2px var(--or-sombre);
+}
+
+.balayage-commandes {
+  justify-content: space-between;
+}
+
+.balayage-vitesses {
+  display: flex;
+  border: 1px solid var(--filet);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.balayage-vitesse {
+  appearance: none;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: var(--encre-douce);
+  font-family: var(--police-texte);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.balayage-vitesse + .balayage-vitesse {
+  border-left: 1px solid var(--filet);
+}
+
+.balayage-vitesse[aria-pressed='true'] {
+  background: var(--or-pale);
+  color: var(--encre);
+  font-weight: 500;
+}
+
+.balayage-vitesse:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: -2px;
+}
+
+.contraste-eleve .balayage-ecran,
+.contraste-eleve .balayage-case,
+.contraste-eleve .balayage-vitesses {
+  border-color: var(--encre);
+}
+
+.contraste-eleve .balayage-ligne.allumee {
+  border-color: var(--encre);
+  border-width: 2px;
+}
+
+.contraste-eleve .balayage-case.allumee {
+  background: var(--encre);
+  color: #fff;
+}
+
+.contraste-eleve .balayage-consigne,
+.contraste-eleve .balayage-modele {
+  color: var(--encre);
+}

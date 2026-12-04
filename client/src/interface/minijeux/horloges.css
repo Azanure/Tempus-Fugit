@@ -1,0 +1,109 @@
+.horloges-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.horloges-bande {
+  fill: var(--or-pale);
+  stroke: var(--or);
+  stroke-width: 1;
+  stroke-dasharray: 5 3;
+}
+
+.horloges-oubli {
+  fill: var(--rouge-pale);
+  opacity: 0.8;
+}
+
+.horloges-cellule {
+  cursor: pointer;
+}
+
+.horloges-colonne {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+}
+
+.horloges-cellule:hover .horloges-colonne {
+  stroke: var(--filet);
+}
+
+.horloges-cellule.choisie .horloges-colonne {
+  stroke: var(--or-sombre);
+}
+
+.horloges-nom {
+  font-family: var(--police-texte);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--encre-douce);
+}
+
+.horloges-jauge {
+  fill: none;
+  stroke: var(--gris-clair);
+  stroke-width: 1.2;
+}
+
+.horloges-age {
+  fill: var(--gris);
+  opacity: 0.75;
+}
+
+.horloges-cellule.dans-la-bande .horloges-age {
+  fill: var(--vert);
+  opacity: 1;
+}
+
+.horloges-cellule.trop-jeune .horloges-age {
+  fill: var(--or);
+  opacity: 1;
+}
+
+.horloges-cellule.oubliee .horloges-age {
+  fill: var(--rouge);
+  opacity: 0.5;
+}
+
+.horloges-valeur {
+  font-family: var(--police-titres);
+  font-size: 19px;
+  text-anchor: middle;
+  fill: var(--encre);
+}
+
+.horloges-cellule.dans-la-bande .horloges-valeur {
+  fill: var(--vert);
+}
+
+.horloges-cellule.oubliee .horloges-valeur {
+  font-family: var(--police-texte);
+  font-size: 12px;
+  fill: var(--rouge);
+}
+
+.horloges-temps.presse {
+  color: var(--rouge);
+}
+
+.contraste-eleve .horloges-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .horloges-jauge {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .horloges-nom {
+  fill: var(--encre);
+}

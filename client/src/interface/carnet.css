@@ -1,0 +1,370 @@
+/* Carnet de visite */
+
+.panneau:has(> .carnet) {
+  width: min(1120px, calc((100vw - 32px) / var(--echelle-texte)));
+}
+
+@media (min-width: 1000px) {
+  .carnet {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+}
+
+.carnet .panneau-colonne > h2 {
+  font-size: 38px;
+}
+
+.carnet-chiffres {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin: 18px 0 16px;
+}
+
+.carnet-chiffres p {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.carnet-chiffres .chiffre {
+  font-size: 26px;
+  color: var(--encre);
+}
+
+.carnet-progression .barre-progression {
+  margin-top: 6px;
+}
+
+.carnet-chiffre {
+  flex-wrap: wrap;
+}
+
+.carnet-libelle {
+  font-size: 13px;
+  color: var(--gris);
+}
+
+.bouton-lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--encre);
+  text-decoration: underline;
+  text-decoration-color: var(--laiton);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.bouton-lien:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Les salles, comme des onglets */
+
+.carnet-onglets {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--filet);
+}
+
+.carnet-onglet {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 2px 14px;
+  padding: 7px 12px 7px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--filet);
+  background: transparent;
+  font-family: var(--police-texte);
+  text-align: left;
+  color: var(--encre);
+  cursor: pointer;
+  transition: background var(--duree-courte);
+}
+
+.carnet-onglet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--rouge);
+  transform: scaleY(0);
+  transition: transform var(--duree) var(--courbe-sortie);
+}
+
+.carnet-onglet:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.carnet-onglet[aria-selected='true'] {
+  background: var(--papier-clair);
+}
+
+.carnet-onglet[aria-selected='true']::before {
+  transform: scaleY(1);
+}
+
+.carnet-onglet-nom {
+  font-family: var(--police-titres);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.carnet-numero {
+  display: inline-block;
+  min-width: 1.6em;
+  color: var(--laiton-sombre);
+}
+
+.carnet-onglet-chiffres {
+  justify-self: end;
+  text-align: right;
+  font-size: 12px;
+  color: var(--gris);
+}
+
+.carnet-onglet .barre-progression {
+  grid-column: 1 / -1;
+  height: 2px;
+  margin-top: 4px;
+}
+
+.carnet-onglet-certificat .carnet-onglet-nom {
+  color: var(--laiton-sombre);
+}
+
+.carnet-archive {
+  margin-top: 12px;
+  font-family: var(--police-titres);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--encre-douce);
+}
+
+.carnet-teaser {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--laiton);
+  background: linear-gradient(90deg, rgba(226, 201, 147, 0.25), transparent 80%);
+  font-size: 13px;
+  color: var(--encre-douce);
+}
+
+.carnet-teaser strong {
+  font-weight: 500;
+  color: var(--encre);
+}
+
+/* La salle choisie */
+
+.carnet-colonne-salle h3 {
+  font-family: var(--police-titres);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.carnet .carnet-periode {
+  margin: 0 0 6px;
+}
+
+.carnet-sous-titre {
+  margin: 4px 0 10px;
+  font-family: var(--police-titres);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gris);
+}
+
+.carnet-oeuvres {
+  list-style: none;
+}
+
+.carnet-oeuvre {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--filet);
+}
+
+.carnet-oeuvre .symbole-d-oeuvre {
+  translate: 0 1px;
+}
+
+.carnet-oeuvre-titre {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--encre);
+}
+
+.carnet-oeuvre-voilee .carnet-oeuvre-titre,
+.carnet-oeuvre-a-faire .carnet-oeuvre-titre,
+.carnet-oeuvre-devoilee .carnet-oeuvre-titre {
+  color: var(--encre-douce);
+}
+
+.carnet-oeuvre-verrouillee .carnet-oeuvre-titre {
+  color: var(--gris);
+  font-style: italic;
+}
+
+.carnet-oeuvre-annee {
+  margin-left: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--gris);
+}
+
+.carnet-lue {
+  margin-left: 8px;
+  padding: 0 6px;
+  border: 1px solid var(--filet);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.carnet-appris {
+  font-family: var(--police-titres);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--vert);
+}
+
+/* Le certificat */
+
+.certificat {
+  position: relative;
+  padding: 26px 30px 24px;
+  border: 1px solid var(--laiton);
+  outline: 1px solid var(--laiton);
+  outline-offset: -7px;
+  background: var(--papier-clair);
+  text-align: center;
+}
+
+.certificat-musee {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--laiton-sombre);
+}
+
+.certificat h3 {
+  margin: 10px 0 14px;
+  font-family: var(--police-titres);
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.certificat h3::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: 12px auto 0;
+  background: var(--rouge);
+}
+
+.certificat-texte {
+  margin-bottom: 14px;
+  font-family: var(--police-titres);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.certificat-signature {
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--gris);
+}
+
+/* Contraste élevé et mouvements réduits */
+
+.contraste-eleve .carnet-onglet-chiffres,
+.contraste-eleve .carnet-libelle,
+.contraste-eleve .carnet-oeuvre-annee,
+.contraste-eleve .carnet-lue,
+.contraste-eleve .carnet-sous-titre {
+  color: var(--encre);
+}
+
+.contraste-eleve .carnet-onglet[aria-selected='true'] {
+  outline: 2px solid var(--encre);
+  outline-offset: -2px;
+}
+
+.contraste-eleve .carnet-appris {
+  color: #1f4236;
+}
+
+html.mouvements-reduits .carnet-onglet,
+html.mouvements-reduits .carnet-onglet::before {
+  transition: none;
+}
+
+/* À l'impression, seul le certificat reste */
+
+@media print {
+  html,
+  body,
+  #racine {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  canvas {
+    display: none;
+  }
+
+  .panneau:has(.certificat) {
+    position: static;
+    transform: none;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border: 0;
+    background: none;
+    animation: none;
+    zoom: 1;
+  }
+
+  .certificat,
+  .certificat * {
+    visibility: visible;
+    animation: none !important;
+  }
+
+  .certificat {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 50px;
+  }
+
+  .certificat-imprimer {
+    display: none;
+  }
+}

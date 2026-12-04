@@ -1,0 +1,115 @@
+.vannes-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.vannes-mer {
+  fill: color-mix(in srgb, var(--vert) 22%, var(--papier-clair));
+}
+
+.vannes-eau {
+  fill: color-mix(in srgb, var(--vert) 9%, var(--papier-clair));
+  stroke: var(--filet);
+  stroke-width: 1;
+}
+
+.vannes-chenal {
+  cursor: pointer;
+}
+
+.vannes-chenal:hover .vannes-eau {
+  fill: color-mix(in srgb, var(--vert) 14%, var(--papier-clair));
+}
+
+.vannes-vague {
+  fill: color-mix(in srgb, var(--vert) 30%, var(--papier-clair));
+  stroke: var(--vert);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.vannes-vague.brisee {
+  fill: var(--papier-clair);
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+
+.vannes-vague.passee {
+  stroke: var(--rouge);
+}
+
+.vannes-digue {
+  stroke: var(--gris-clair);
+  stroke-width: 1;
+}
+
+.vannes-porte rect {
+  fill: var(--or-pale);
+  stroke: var(--or-sombre);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.vannes-porte.fermee rect {
+  fill: var(--or);
+}
+
+.vannes-touche {
+  font-family: var(--police-texte);
+  font-size: 12px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.vannes-ville {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+}
+
+.vannes-maison {
+  fill: var(--papier);
+  stroke: var(--gris-clair);
+  stroke-width: 1;
+}
+
+.vannes-inondation {
+  fill: color-mix(in srgb, var(--rouge) 22%, transparent);
+  transition: y var(--duree) var(--courbe-sortie), height var(--duree) var(--courbe-sortie);
+}
+
+.vannes-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--gris);
+}
+
+.vannes-passees.limite {
+  color: var(--rouge);
+}
+
+.contraste-eleve .vannes-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve :is(.vannes-eau, .vannes-ville, .vannes-maison, .vannes-digue) {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .vannes-vague {
+  stroke: var(--encre);
+  stroke-width: 2;
+}
+
+.contraste-eleve :is(.vannes-legende, .vannes-touche) {
+  fill: var(--encre);
+}

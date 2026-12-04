@@ -1,0 +1,175 @@
+.coda-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: linear-gradient(to bottom, var(--papier-clair), var(--papier));
+  user-select: none;
+}
+
+.coda-vague {
+  fill: none;
+  stroke: var(--gris-clair);
+  stroke-width: 1;
+}
+
+.coda-cachalot path {
+  fill: var(--encre-douce);
+}
+
+.coda-oeil {
+  fill: var(--papier-clair);
+}
+
+.coda-onde {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.coda-case rect {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+  stroke-width: 1;
+}
+
+.coda-case.joue rect {
+  fill: var(--or-pale);
+  stroke: var(--or);
+  stroke-width: 2;
+}
+
+.coda-case.jouee rect {
+  stroke: var(--or-sombre);
+}
+
+.coda-case.juste rect {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+  stroke-width: 2;
+}
+
+.coda-case.faux rect {
+  fill: var(--rouge-pale);
+  stroke: var(--rouge);
+  stroke-width: 2;
+}
+
+.coda-case.attendue rect {
+  stroke-dasharray: 4 3;
+  stroke: var(--gris);
+}
+
+.coda-nom-case {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: var(--encre);
+}
+
+.coda-clic {
+  fill: var(--filet);
+  stroke: var(--or-sombre);
+  stroke-width: 1;
+}
+
+.coda-clic.allume {
+  fill: var(--or);
+}
+
+.coda-touches {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.coda-touche {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 6px 6px;
+  border: 1px solid var(--filet);
+  border-radius: 6px;
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.coda-touche:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.coda-touche.joue {
+  border-color: var(--or);
+  background: var(--or-pale);
+}
+
+.coda-touche[aria-disabled='true'] {
+  cursor: default;
+}
+
+.coda-touche[aria-disabled='true']:not(.joue) {
+  opacity: 0.6;
+}
+
+.coda-entete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coda-entete kbd {
+  min-width: 18px;
+  font-size: 11px;
+}
+
+.coda-motif {
+  width: 56px;
+  height: 12px;
+}
+
+.coda-rythme {
+  font-size: 11px;
+  color: var(--gris);
+}
+
+.coda-erreurs.trop {
+  color: var(--rouge);
+}
+
+.coda .minijeu-commandes {
+  justify-content: space-between;
+}
+
+.coda-son {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.contraste-eleve .coda-scene,
+.contraste-eleve .coda-touche,
+.contraste-eleve .coda-case rect {
+  border-color: var(--encre);
+  stroke: var(--encre);
+}
+
+.contraste-eleve .coda-scene {
+  background: #fff;
+}
+
+.contraste-eleve .coda-rythme {
+  color: var(--encre);
+}

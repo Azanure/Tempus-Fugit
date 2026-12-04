@@ -1,0 +1,155 @@
+.moustiquaire-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.moustiquaire-nuit {
+  fill: #141a26;
+}
+
+.moustiquaire-lune {
+  fill: #efe3b8;
+}
+
+.moustiquaire-colline {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+  stroke-width: 1;
+}
+
+.moustiquaire-village rect,
+.moustiquaire-village path {
+  fill: var(--papier-clair);
+  stroke: var(--gris);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.moustiquaire-village .moustiquaire-arbre {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+}
+
+.moustiquaire-cachette {
+  cursor: pointer;
+}
+
+.moustiquaire-cible {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+  stroke-width: 1.5;
+}
+
+.moustiquaire-cachette:hover .moustiquaire-cible {
+  stroke: var(--gris);
+}
+
+.moustiquaire-touche {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.moustiquaire-insecte {
+  pointer-events: none;
+}
+
+.moustiquaire-apparition {
+  animation: moustiquaire-sortie 0.18s var(--courbe-sortie);
+}
+
+@keyframes moustiquaire-sortie {
+  from {
+    transform: scale(0.4);
+  }
+}
+
+.moustiquaire-anophele line,
+.moustiquaire-anophele .moustiquaire-pattes {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.moustiquaire-anophele .moustiquaire-corps {
+  stroke-width: 3.5;
+}
+
+.moustiquaire-anophele .moustiquaire-aile {
+  fill: var(--filet);
+  stroke: var(--gris);
+  stroke-width: 0.8;
+}
+
+.moustiquaire-abeille .moustiquaire-aile {
+  fill: var(--papier);
+  stroke: var(--gris);
+  stroke-width: 0.8;
+}
+
+.moustiquaire-abdomen {
+  fill: #e8b931;
+  stroke: #3b2f12;
+  stroke-width: 1.2;
+}
+
+.moustiquaire-rayures {
+  stroke: #3b2f12;
+  stroke-width: 3.5;
+}
+
+.moustiquaire-tete {
+  fill: #2a2620;
+}
+
+.moustiquaire-elytres {
+  fill: #c8322b;
+  stroke: #2a2620;
+  stroke-width: 1.2;
+}
+
+.moustiquaire-separation {
+  stroke: #2a2620;
+  stroke-width: 1.2;
+}
+
+.moustiquaire-point {
+  fill: #2a2620;
+}
+
+.moustiquaire-filet circle,
+.moustiquaire-filet path {
+  fill: none;
+  stroke: var(--vert);
+  stroke-width: 2;
+}
+
+.moustiquaire-filet path {
+  stroke-width: 1;
+}
+
+.moustiquaire-filet.vide circle,
+.moustiquaire-filet.vide path {
+  stroke: var(--gris-clair);
+}
+
+.contraste-eleve .moustiquaire-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .moustiquaire-cible {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .moustiquaire-touche {
+  fill: var(--encre);
+}

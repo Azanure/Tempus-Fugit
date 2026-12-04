@@ -1,0 +1,141 @@
+.memoire-vitrine {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--filet);
+  border-top: 3px solid var(--or);
+  background: linear-gradient(180deg, var(--papier-clair), var(--papier));
+  transition: border-color var(--duree);
+}
+
+.memoire-vitrine.recomposee {
+  border-top-color: var(--rouge);
+}
+
+.memoire-case {
+  appearance: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92px;
+  padding: 4px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.memoire-case.vide {
+  border-style: dashed;
+  background: transparent;
+}
+
+.memoire-case:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.memoire-case[aria-disabled='true'] {
+  cursor: default;
+}
+
+.memoire-case:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.memoire-contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: entree-contenu 0.45s var(--courbe-sortie);
+}
+
+.memoire-objet {
+  width: 52px;
+  height: 52px;
+  fill: none;
+  stroke: var(--encre-douce);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memoire-corps {
+  fill: var(--or-pale);
+}
+
+.memoire-aiguille {
+  fill: var(--rouge);
+  stroke: none;
+}
+
+.memoire-cartel {
+  padding: 0 6px;
+  border-top: 1px solid var(--or);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--encre-douce);
+}
+
+.memoire-case.designee {
+  border-color: var(--encre);
+  background: var(--papier);
+}
+
+.memoire-case.designee.fausse {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.memoire-case.changee {
+  border: 2px solid var(--vert);
+  background: var(--vert-pale);
+}
+
+.memoire-case.changee::after {
+  content: 'changé';
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vert);
+}
+
+.memoire-temps-restant {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  transform-origin: left;
+  transform: scaleX(var(--part, 1));
+}
+
+.memoire-erreurs.trop {
+  color: var(--rouge);
+}
+
+.contraste-eleve .memoire-vitrine,
+.contraste-eleve .memoire-case {
+  border-color: var(--encre);
+}
+
+.contraste-eleve .memoire-vitrine {
+  background: #fff;
+}
+
+.contraste-eleve .memoire-objet {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .memoire-cartel {
+  color: var(--encre);
+}

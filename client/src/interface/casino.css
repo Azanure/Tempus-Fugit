@@ -1,0 +1,706 @@
+/* Le casino : tapis, cartes, jetons, œil d'ARCHIVE */
+
+:root {
+  --laiton: #b08d57;
+  --laiton-clair: #e2c993;
+  --laiton-sombre: #7a5a2b;
+  --tapis: #24463a;
+  --tapis-profond: #1a3329;
+  --carton: #fbf9f4;
+}
+
+.pour-lecteur-d-ecran {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Le tapis */
+
+.tapis-de-jeu {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--laiton-sombre);
+  border-radius: 14px;
+  outline: 3px solid var(--laiton);
+  outline-offset: -8px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, 0.09), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 4px),
+    linear-gradient(var(--tapis), var(--tapis-profond));
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.35),
+    0 10px 24px rgba(30, 28, 24, 0.16);
+  color: var(--papier);
+  overflow: hidden;
+}
+
+.tapis-de-jeu .etiquette,
+.tapis-de-jeu .remarque {
+  color: var(--laiton-clair);
+}
+
+.tapis-legende {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--laiton-clair);
+}
+
+/* Les cartes */
+
+.carte-de-jeu {
+  --largeur-carte: 106px;
+  --hauteur-carte: 148px;
+  position: relative;
+  flex: none;
+  width: var(--largeur-carte);
+  min-height: var(--hauteur-carte);
+  perspective: 900px;
+  animation: carte-distribuee 0.5s cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  animation-delay: calc(var(--rang, 0) * 0.16s);
+}
+
+.carte-de-jeu-pivot {
+  display: grid;
+  min-height: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.carte-de-jeu-arrivee-visible .carte-de-jeu-pivot {
+  animation: carte-retournee-a-l-arrivee 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--rang, 0) * 0.16s + 0.12s);
+}
+
+.carte-de-jeu-verso-visible .carte-de-jeu-pivot {
+  transform: rotateY(180deg);
+}
+
+.carte-de-jeu-face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  border-radius: 9px;
+  backface-visibility: hidden;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.12),
+    0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.carte-de-jeu-recto {
+  padding: 10px 11px;
+  border: 1px solid #d8d1c2;
+  background: var(--carton);
+  color: var(--encre);
+  transition:
+    filter 0.8s,
+    opacity 0.8s;
+}
+
+.carte-de-jeu-verso {
+  transform: rotateY(180deg);
+  padding: 7px;
+  border: 1px solid var(--laiton-sombre);
+  background: var(--encre);
+}
+
+.carte-de-jeu-motif {
+  flex: 1;
+  border: 1px solid var(--laiton);
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 13px, var(--laiton) 13px 14px, transparent 14px),
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(176, 141, 87, 0.35) 6px 7px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgba(176, 141, 87, 0.35) 6px 7px),
+    #22211f;
+}
+
+.carte-de-jeu-ternie .carte-de-jeu-recto {
+  filter: grayscale(0.85) sepia(0.35) brightness(0.82);
+  opacity: 0.75;
+}
+
+.carte-de-jeu-gagnante .carte-de-jeu-recto {
+  animation: carte-qui-brille 1.4s ease-out 0.9s backwards;
+  box-shadow:
+    0 0 0 2px var(--laiton-clair),
+    0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes carte-distribuee {
+  from {
+    opacity: 0;
+    transform: translate(var(--depart-x, 240px), var(--depart-y, -130px)) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes carte-retournee-a-l-arrivee {
+  from {
+    transform: rotateY(180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes carte-qui-brille {
+  from {
+    box-shadow:
+      0 0 0 2px var(--laiton-clair),
+      0 0 34px 10px rgba(226, 201, 147, 0.85);
+  }
+}
+
+/* Les jetons */
+
+.pile-de-jetons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 64px;
+}
+
+.pile-de-jetons-empilement {
+  position: relative;
+  width: 44px;
+  height: 58px;
+}
+
+.jeton {
+  --couleur-du-jeton: var(--rouge);
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--position) * 4px);
+  width: 44px;
+  height: 15px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, var(--couleur-du-jeton) 0 42%, transparent 44%),
+    repeating-conic-gradient(var(--carton) 0 14deg, var(--couleur-du-jeton) 14deg 45deg);
+  box-shadow:
+    0 2px 0 color-mix(in srgb, var(--couleur-du-jeton) 60%, #000),
+    0 3px 3px rgba(0, 0, 0, 0.35);
+  animation: jeton-pose 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2) backwards;
+  animation-delay: calc(var(--position) * 0.04s);
+}
+
+.jetons-encre .jeton {
+  --couleur-du-jeton: #2a2926;
+}
+
+.jetons-laiton .jeton {
+  --couleur-du-jeton: var(--laiton);
+}
+
+.pile-de-jetons-legende {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--laiton-clair);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pile-de-jetons-vers-joueur .pile-de-jetons-empilement {
+  animation: jetons-vers-joueur 0.7s cubic-bezier(0.5, 0, 0.6, 1) 0.6s forwards;
+}
+
+.pile-de-jetons-vers-banque .pile-de-jetons-empilement {
+  animation: jetons-vers-banque 0.7s cubic-bezier(0.5, 0, 0.6, 1) 0.6s forwards;
+}
+
+@keyframes jeton-pose {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.9);
+  }
+}
+
+@keyframes jetons-vers-joueur {
+  to {
+    opacity: 0;
+    transform: translateY(90px) scale(0.85);
+  }
+}
+
+@keyframes jetons-vers-banque {
+  to {
+    opacity: 0;
+    transform: translateY(-110px) scale(0.85);
+  }
+}
+
+/* Le gain : éclat et billets qui volent */
+
+.eclat-de-gain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.eclat-de-gain-lumiere {
+  grid-area: 1 / 1;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(226, 201, 147, 0.35) 0 6deg, transparent 6deg 18deg),
+    radial-gradient(circle, rgba(255, 240, 200, 0.75), transparent 65%);
+  mask-image: radial-gradient(circle, #000 20%, transparent 70%);
+  opacity: 0;
+  animation: eclat 1.3s ease-out 0.75s;
+}
+
+.billet-qui-vole {
+  grid-area: 1 / 1;
+  width: 30px;
+  height: 16px;
+  border: 1px solid var(--laiton-sombre);
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--laiton) 0 3px, transparent 3.5px),
+    linear-gradient(90deg, var(--carton) 0 4px, #efe6cf 4px calc(100% - 4px), var(--carton) calc(100% - 4px));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  animation: billet-qui-vole 1.2s cubic-bezier(0.15, 0.7, 0.4, 1) forwards;
+  animation-delay: calc(0.75s + var(--position) * 0.03s);
+}
+
+@keyframes eclat {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3) rotate(25deg);
+  }
+}
+
+@keyframes billet-qui-vole {
+  0% {
+    opacity: 0;
+    transform: translate(0, 20px) rotate(0deg) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation)) scale(1);
+  }
+}
+
+/* Le bandeau de résultat */
+
+.resultat-de-manche {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border-left: 4px solid currentColor;
+  background: #fff;
+  animation: resultat-annonce 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: var(--pause-avant-resultat, 0s);
+}
+
+.resultat-de-manche-symbole {
+  flex: none;
+  font-family: var(--police-titres);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.resultat-de-manche p {
+  margin: 0;
+}
+
+@keyframes resultat-annonce {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* L'œil d'ARCHIVE */
+
+.archive-incarnee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.archive-incarnee-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.archive-incarnee-nom {
+  font-family: var(--police-titres);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.archive-incarnee-etat {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--laiton-clair);
+}
+
+.oeil-d-archive {
+  --regard-x: 0px;
+  --regard-y: 0px;
+  flex: none;
+  width: 72px;
+  height: 36px;
+  overflow: visible;
+  animation: respiration 4.5s ease-in-out infinite;
+}
+
+.oeil-blanc {
+  fill: var(--carton);
+}
+
+.oeil-contour {
+  fill: none;
+  stroke: var(--laiton);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.oeil-regard {
+  transform: translate(var(--regard-x), var(--regard-y));
+  transition: transform 0.25s ease-out;
+}
+
+.oeil-iris {
+  transform-origin: 50px 25px;
+  animation: iris-qui-respire 4.5s ease-in-out infinite;
+}
+
+.oeil-rouages {
+  fill: none;
+  stroke: rgba(29, 29, 27, 0.45);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 2.4;
+  transform-origin: 50px 25px;
+}
+
+.oeil-pupille {
+  fill: var(--encre);
+  transform-origin: 50px 25px;
+  transition: transform 0.4s;
+}
+
+.oeil-reflet {
+  fill: #fff;
+  opacity: 0.85;
+}
+
+.oeil-paupiere-haute,
+.oeil-paupiere-basse {
+  fill: var(--encre);
+  transition: transform 0.35s ease-out;
+}
+
+.oeil-paupiere-haute {
+  transform: translateY(-26px);
+  animation: clignement 7s ease-in-out infinite 2s;
+}
+
+.oeil-paupiere-basse {
+  transform: translateY(0);
+}
+
+.oeil-calcule .oeil-regard {
+  animation: regard-qui-cherche 1.1s ease-in-out infinite;
+}
+
+.oeil-calcule .oeil-rouages {
+  stroke: rgba(29, 29, 27, 0.8);
+  animation: rouages 1.2s linear infinite;
+}
+
+.oeil-calcule .oeil-pupille {
+  transform: scale(0.75);
+}
+
+.oeil-satisfaite .oeil-paupiere-basse {
+  transform: translateY(-16px);
+}
+
+.oeil-satisfaite .oeil-pupille {
+  transform: scale(1.25);
+}
+
+.oeil-vexee .oeil-paupiere-haute {
+  animation: none;
+  transform: translateY(-11px);
+}
+
+.oeil-vexee .oeil-pupille {
+  transform: scale(0.8);
+}
+
+@keyframes respiration {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes iris-qui-respire {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes clignement {
+  0%,
+  94%,
+  100% {
+    transform: translateY(-26px);
+  }
+  97% {
+    transform: translateY(17px);
+  }
+}
+
+@keyframes regard-qui-cherche {
+  0%,
+  100% {
+    transform: translate(-8px, -1px);
+  }
+  50% {
+    transform: translate(8px, 1px);
+  }
+}
+
+@keyframes rouages {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Une bulle pour ce que dit ARCHIVE */
+
+.bulle-d-archive {
+  position: relative;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(251, 249, 244, 0.1);
+  border: 1px solid rgba(226, 201, 147, 0.45);
+  font-family: var(--police-titres);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--carton);
+  animation: bulle 0.4s ease-out backwards;
+}
+
+.bulle-d-archive::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 30px;
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid rgba(226, 201, 147, 0.45);
+  border-left: 1px solid rgba(226, 201, 147, 0.45);
+  background: #2c4b40;
+  transform: rotate(45deg);
+}
+
+@keyframes bulle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Jauges */
+
+.jauge-du-casino {
+  position: relative;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--filet);
+  overflow: hidden;
+}
+
+.jauge-du-casino-remplissage {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--encre);
+  transform-origin: left;
+  transition: width 0.8s cubic-bezier(0.3, 0.7, 0.3, 1);
+  animation: jauge-qui-se-remplit 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--position, 0) * 0.08s);
+}
+
+@keyframes jauge-qui-se-remplit {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Boutons du casino */
+
+.casino-boutons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.casino-bouton-jeu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 14px;
+  font-size: 15px;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.12s,
+    box-shadow 0.15s;
+}
+
+.casino-bouton-jeu:hover:not(:disabled) {
+  box-shadow: 0 4px 0 var(--laiton);
+  transform: translateY(-2px);
+}
+
+.casino-bouton-jeu:active:not(:disabled) {
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+.casino-bouton-jeu kbd {
+  color: var(--encre);
+}
+
+/* Contraste élevé */
+
+.contraste-eleve .tapis-de-jeu {
+  background: var(--tapis-profond);
+  outline-color: var(--laiton-clair);
+}
+
+.contraste-eleve .tapis-de-jeu,
+.contraste-eleve .tapis-legende,
+.contraste-eleve .tapis-de-jeu .etiquette,
+.contraste-eleve .tapis-de-jeu .remarque,
+.contraste-eleve .pile-de-jetons-legende,
+.contraste-eleve .archive-incarnee-etat,
+.contraste-eleve .bulle-d-archive {
+  color: #fff;
+}
+
+.contraste-eleve .carte-de-jeu-recto {
+  border: 2px solid var(--encre);
+}
+
+.contraste-eleve .bulle-d-archive {
+  border-color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.contraste-eleve .bulle-d-archive::before {
+  border-color: #fff;
+  background: #142620;
+}
+
+.contraste-eleve .jauge-du-casino {
+  border: 1px solid var(--encre);
+}
+
+.contraste-eleve .resultat-de-manche {
+  border: 2px solid currentColor;
+  border-left-width: 6px;
+}
+
+/* Mouvements réduits : plus de déplacement, seulement des fondus, sans attente */
+
+html.mouvements-reduits .carte-de-jeu,
+html.mouvements-reduits .carte-de-jeu-pivot,
+html.mouvements-reduits .jeton,
+html.mouvements-reduits .resultat-de-manche,
+html.mouvements-reduits .bulle-d-archive,
+html.mouvements-reduits .jauge-du-casino-remplissage,
+html.mouvements-reduits .pile-de-jetons-empilement,
+html.mouvements-reduits .oeil-d-archive,
+html.mouvements-reduits .oeil-d-archive *,
+html.mouvements-reduits .casino-bouton-jeu {
+  animation: none !important;
+  transition: none !important;
+}
+
+html.mouvements-reduits .casino-bouton-jeu:hover:not(:disabled) {
+  transform: none;
+}
+
+html.mouvements-reduits .eclat-de-gain {
+  display: none;
+}
+
+html.mouvements-reduits .pile-de-jetons-vers-joueur .pile-de-jetons-empilement,
+html.mouvements-reduits .pile-de-jetons-vers-banque .pile-de-jetons-empilement {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte-de-jeu,
+  .carte-de-jeu-pivot,
+  .jeton,
+  .resultat-de-manche,
+  .bulle-d-archive,
+  .jauge-du-casino-remplissage,
+  .pile-de-jetons-empilement,
+  .oeil-d-archive,
+  .oeil-d-archive *,
+  .casino-bouton-jeu {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .casino-bouton-jeu:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .eclat-de-gain {
+    display: none;
+  }
+
+  .pile-de-jetons-vers-joueur .pile-de-jetons-empilement,
+  .pile-de-jetons-vers-banque .pile-de-jetons-empilement {
+    opacity: 0.35;
+  }
+}

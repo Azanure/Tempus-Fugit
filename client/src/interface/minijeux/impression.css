@@ -1,0 +1,90 @@
+.impression-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: radial-gradient(circle at 50% 50%, var(--papier-clair), var(--papier) 70%);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.impression-bande {
+  fill: none;
+  stroke: var(--or);
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+
+.impression-contour {
+  fill: none;
+  stroke: var(--or-sombre);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.impression-repere {
+  fill: var(--papier-clair);
+  stroke: var(--or-sombre);
+  stroke-width: 1;
+}
+
+.impression-repere.imprime {
+  fill: var(--rouge);
+  stroke: var(--rouge);
+}
+
+.impression-trace {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.impression-trace.hors {
+  stroke: var(--gris);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+  opacity: 1;
+}
+
+.impression-buse {
+  fill: var(--encre);
+}
+
+.impression-goutte {
+  fill: var(--rouge);
+  stroke: var(--papier-clair);
+  stroke-width: 1;
+}
+
+.impression-legende {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--gris);
+}
+
+.impression-alerte {
+  color: var(--rouge);
+}
+
+.contraste-eleve .impression-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .impression-bande {
+  opacity: 0.4;
+}
+
+.contraste-eleve .impression-contour,
+.contraste-eleve .impression-repere {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .impression-legende {
+  fill: var(--encre);
+}

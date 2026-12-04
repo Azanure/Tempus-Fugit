@@ -1,0 +1,126 @@
+.bonjour-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.bonjour-colonne {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bonjour-phrase,
+.bonjour-langue {
+  appearance: none;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 33px;
+  padding: 4px 12px;
+  border: 1px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.bonjour-phrase {
+  border-left: 3px solid var(--or);
+}
+
+.bonjour-langue {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bonjour-texte {
+  font-family: var(--police-titres);
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.bonjour-transcription {
+  overflow: hidden;
+  font-size: 12px;
+  font-style: italic;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--gris);
+}
+
+.bonjour-langue-trouvee {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--vert);
+}
+
+:is(.bonjour-phrase, .bonjour-langue):hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+  background: var(--papier);
+}
+
+:is(.bonjour-phrase, .bonjour-langue):focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 1px;
+}
+
+:is(.bonjour-phrase, .bonjour-langue).choisi {
+  border-color: var(--or-sombre);
+  background: var(--or-pale);
+  box-shadow: inset 0 0 0 1px var(--or-sombre);
+}
+
+:is(.bonjour-phrase, .bonjour-langue).trouve {
+  border-color: var(--vert);
+  background: var(--vert-pale);
+  cursor: default;
+}
+
+.bonjour-langue.trouve {
+  color: var(--vert);
+  opacity: 0.6;
+}
+
+.bonjour-langue.trouve::before {
+  content: '✓';
+}
+
+:is(.bonjour-phrase, .bonjour-langue).rate {
+  border-color: var(--rouge);
+  background: var(--rouge-pale);
+}
+
+.bonjour-temps-restant {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  transform-origin: left;
+  transform: scaleX(var(--part, 1));
+}
+
+.bonjour-erreurs.limite {
+  color: var(--rouge);
+}
+
+.contraste-eleve :is(.bonjour-phrase, .bonjour-langue) {
+  border-color: var(--encre);
+}
+
+.contraste-eleve .bonjour-transcription {
+  color: var(--encre);
+}
+
+.contraste-eleve .bonjour-langue.trouve {
+  opacity: 1;
+}

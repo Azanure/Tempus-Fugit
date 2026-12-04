@@ -1,0 +1,118 @@
+.qubits-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: radial-gradient(circle at 42% 50%, var(--papier-clair), var(--papier) 70%);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.qubits-lien {
+  stroke: var(--gris-clair);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.qubits-lien.actif {
+  stroke: var(--or);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.qubits-qubit {
+  cursor: pointer;
+}
+
+.qubits-halo {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+}
+
+.qubits-qubit.apercu .qubits-halo {
+  stroke: var(--or);
+  stroke-dasharray: 4 3;
+}
+
+.qubits-disque {
+  fill: var(--papier-clair);
+  stroke: var(--or-sombre);
+  stroke-width: 1.5;
+  transition:
+    fill var(--duree-courte),
+    stroke var(--duree-courte);
+}
+
+.qubits-qubit.un .qubits-disque {
+  fill: var(--rouge-pale);
+  stroke: var(--rouge);
+}
+
+.qubits-fleche line,
+.qubits-fleche path {
+  fill: none;
+  stroke: var(--or-sombre);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qubits-qubit.un .qubits-fleche line,
+.qubits-qubit.un .qubits-fleche path {
+  stroke: var(--rouge);
+}
+
+.qubits-curseur {
+  fill: none;
+  stroke: var(--encre);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.qubits-cible text {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.qubits-cible .qubits-legende {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 12px;
+}
+
+.qubits-cible .qubits-fleche line,
+.qubits-cible .qubits-fleche path {
+  stroke-width: 1.6;
+}
+
+.qubits-compte {
+  color: var(--rouge);
+}
+
+.qubits-compte.juste {
+  color: var(--vert);
+}
+
+.contraste-eleve .qubits-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .qubits-lien {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .qubits-disque {
+  stroke: var(--encre);
+  stroke-width: 2;
+}
+
+.contraste-eleve .qubits-cible text {
+  fill: var(--encre);
+}

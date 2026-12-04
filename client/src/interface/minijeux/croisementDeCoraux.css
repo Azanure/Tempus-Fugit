@@ -1,0 +1,148 @@
+.coraux-nurserie {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.coraux-colonie {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 6px 6px 8px;
+  border: 1px solid var(--filet);
+  background: linear-gradient(to bottom, var(--papier-clair), color-mix(in srgb, var(--vert-pale) 60%, var(--papier-clair)));
+  color: var(--encre);
+  font-family: var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+  animation: entree-contenu 0.4s var(--courbe-sortie) backwards;
+  transition:
+    border-color var(--duree-courte),
+    box-shadow var(--duree-courte),
+    transform var(--duree-courte) var(--courbe-sortie);
+}
+
+.coraux-colonie:hover:not([aria-disabled='true']) {
+  border-color: var(--encre-douce);
+}
+
+.coraux-colonie:focus-visible {
+  outline: 2px solid var(--encre);
+  outline-offset: 2px;
+}
+
+.coraux-colonie.choisie {
+  border-color: var(--or-sombre);
+  box-shadow: inset 0 0 0 2px var(--or);
+  transform: translateY(-2px);
+}
+
+.coraux-colonie.reussie {
+  border-color: var(--vert);
+  box-shadow: inset 0 0 0 2px var(--vert);
+}
+
+.coraux-colonie[aria-disabled='true'] {
+  cursor: default;
+}
+
+.coraux-numero {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gris);
+}
+
+.choisie > .coraux-numero {
+  color: var(--or-sombre);
+}
+
+.coraux-dessin {
+  display: block;
+  width: 100%;
+  height: 46px;
+}
+
+.coraux-branches {
+  fill: none;
+  stroke: color-mix(in srgb, var(--rouge) var(--vigueur), var(--gris-clair));
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 30px 44px;
+  transform: scaleY(var(--hauteur));
+}
+
+.coraux-roche {
+  fill: var(--gris-clair);
+}
+
+.coraux-mesure {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coraux-valeur {
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--encre-douce);
+}
+
+.coraux-atteint {
+  color: var(--vert);
+}
+
+.coraux-jauge {
+  position: relative;
+  display: block;
+  height: 5px;
+  background: var(--filet);
+}
+
+.coraux-remplissage {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width var(--duree) var(--courbe-sortie);
+}
+
+.chaleur .coraux-remplissage {
+  background: var(--rouge);
+}
+
+.croissance .coraux-remplissage {
+  background: var(--vert);
+}
+
+.coraux-seuil {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--encre);
+}
+
+.contraste-eleve .coraux-colonie {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .coraux-colonie.choisie {
+  border-width: 3px;
+}
+
+.contraste-eleve .coraux-jauge {
+  outline: 1px solid var(--encre);
+}
+
+.contraste-eleve .coraux-numero,
+.contraste-eleve .coraux-valeur {
+  color: var(--encre);
+}

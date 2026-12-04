@@ -1,0 +1,214 @@
+.jumeau {
+  --jumeau-eau: #3f6f8c;
+}
+
+.jumeau-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.jumeau-carte {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 224px;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  transition: opacity var(--duree-courte);
+}
+
+.jumeau-carte.perimee .jumeau-etat {
+  opacity: 0.45;
+}
+
+.jumeau-mer {
+  fill: color-mix(in srgb, var(--jumeau-eau) 35%, var(--papier-clair));
+}
+
+.jumeau-legende-mer,
+.jumeau-nom {
+  font-family: var(--police-texte);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--encre-douce);
+}
+
+.jumeau-riviere {
+  stroke: color-mix(in srgb, var(--jumeau-eau) 45%, var(--papier-clair));
+  stroke-width: 9;
+}
+
+.jumeau-quartier rect {
+  fill: var(--papier-clair);
+  stroke: var(--filet);
+  stroke-width: 1.2;
+  transition: fill var(--duree);
+}
+
+.jumeau-quartier.inonde rect {
+  fill: color-mix(in srgb, var(--jumeau-eau) calc(20% + var(--profondeur) * 50%), var(--papier-clair));
+  stroke: var(--jumeau-eau);
+}
+
+.jumeau-quartier.au-sec rect {
+  fill: var(--vert-pale);
+  stroke: var(--vert);
+}
+
+.jumeau-quartier.reloge rect {
+  stroke-dasharray: 4 3;
+}
+
+.jumeau-habitants {
+  font-family: var(--police-texte);
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.jumeau-etat {
+  font-family: var(--police-titres);
+  font-size: 17px;
+  text-anchor: middle;
+  fill: var(--encre);
+}
+
+.jumeau-quartier.au-sec .jumeau-etat {
+  fill: var(--vert);
+}
+
+.jumeau-digue {
+  stroke: var(--encre);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.jumeau-quais {
+  stroke: var(--or);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.jumeau-parc {
+  stroke: var(--vert);
+  stroke-width: 15;
+  opacity: 0.55;
+}
+
+.jumeau-pompe {
+  fill: var(--or);
+  stroke: var(--encre);
+  stroke-width: 1;
+}
+
+.jumeau-relogement {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jumeau-projets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+
+.jumeau-projet {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--filet);
+  border-left: 3px solid var(--filet);
+  background: var(--papier-clair);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duree-courte),
+    background var(--duree-courte);
+}
+
+.jumeau-projet:hover:not([aria-disabled='true']) {
+  border-color: var(--encre);
+}
+
+.jumeau-projet.choisi {
+  border-color: var(--or-sombre);
+  border-left-color: var(--or);
+  background: var(--or-pale);
+}
+
+.jumeau-projet[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.jumeau-projet kbd {
+  flex: none;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+.jumeau-projet-texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.jumeau-projet-nom {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.jumeau-projet-effet {
+  font-size: 11.5px;
+  color: var(--gris);
+}
+
+.jumeau-projet-cout {
+  flex: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--or-sombre);
+}
+
+.jumeau-simuler {
+  flex: none;
+  padding: 10px 16px;
+}
+
+.jumeau .minijeu-commandes {
+  gap: 10px;
+}
+
+.contraste-eleve .jumeau-carte,
+.contraste-eleve .jumeau-quartier rect,
+.contraste-eleve .jumeau-projet {
+  stroke: var(--encre);
+  border-color: var(--encre);
+}
+
+.contraste-eleve .jumeau-carte {
+  background: #fff;
+}
+
+.contraste-eleve .jumeau-habitants,
+.contraste-eleve .jumeau-projet-effet {
+  fill: var(--encre);
+  color: var(--encre);
+}

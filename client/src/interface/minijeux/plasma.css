@@ -1,0 +1,134 @@
+.plasma-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: var(--papier);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.plasma-jauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plasma-barre {
+  width: 120px;
+  height: 6px;
+}
+
+.plasma-barre > span {
+  position: absolute;
+  inset: 0;
+  background: var(--or);
+  transform-origin: left;
+}
+
+.plasma-aimant {
+  fill: var(--papier-clair);
+  stroke: var(--or-sombre);
+  stroke-width: 1.5;
+}
+
+.plasma-chambre {
+  fill: var(--papier-clair);
+  stroke: var(--encre-douce);
+  stroke-width: 3;
+}
+
+.plasma-zone-sure {
+  fill: var(--or);
+  opacity: 0.14;
+}
+
+.plasma-legende {
+  font-family: var(--police-texte);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--or-sombre);
+}
+
+.plasma-coeur {
+  fill: color-mix(in srgb, var(--or) 55%, var(--rouge));
+  stroke: var(--or);
+  stroke-width: 5;
+  stroke-opacity: 0.45;
+}
+
+.plasma-coeur.hors-zone {
+  fill: var(--rouge);
+  stroke: var(--rouge);
+}
+
+.plasma-coeur.eteint {
+  fill: none;
+  stroke: var(--gris-clair);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  stroke-opacity: 1;
+}
+
+.plasma-fleche {
+  fill: var(--encre);
+}
+
+.plasma-toit {
+  fill: var(--papier-clair);
+  stroke: var(--gris);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.plasma-fenetre {
+  fill: var(--filet);
+}
+
+.plasma-maison.allumee .plasma-toit {
+  stroke: var(--or-sombre);
+}
+
+.plasma-maison.allumee .plasma-fenetre {
+  fill: var(--or);
+}
+
+.plasma-commandes {
+  justify-content: space-between;
+}
+
+.plasma-commandes .minijeu-aide {
+  flex: 1;
+  text-align: center;
+}
+
+.plasma-pousser {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 9px 16px;
+  touch-action: none;
+  user-select: none;
+}
+
+.contraste-eleve .plasma-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .plasma-chambre,
+.contraste-eleve .plasma-aimant,
+.contraste-eleve .plasma-toit {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .plasma-zone-sure {
+  opacity: 0.3;
+}
+
+.contraste-eleve .plasma-legende {
+  fill: var(--encre);
+}

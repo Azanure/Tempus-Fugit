@@ -1,0 +1,97 @@
+.aspirateur-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--filet);
+  background: linear-gradient(to bottom, var(--papier-clair), var(--papier));
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.aspirateur-basalte {
+  fill: var(--encre-douce);
+  opacity: 0.85;
+}
+
+.aspirateur-caillou {
+  fill: var(--or);
+  stroke: var(--encre);
+  stroke-width: 0.8;
+}
+
+.aspirateur-atome {
+  stroke: var(--papier-clair);
+  stroke-width: 1;
+}
+
+.aspirateur-atome.carbone {
+  fill: var(--encre);
+}
+
+.aspirateur-atome.oxygene {
+  fill: var(--rouge);
+}
+
+.aspirateur-atome.azote {
+  fill: var(--gris);
+}
+
+.aspirateur-molecule.passee {
+  opacity: 0.35;
+}
+
+.aspirateur-nom {
+  font-family: var(--police-texte);
+  font-size: 10px;
+  text-anchor: middle;
+  fill: var(--gris);
+}
+
+.aspirateur-nom.co2 {
+  font-weight: 600;
+  fill: var(--encre);
+}
+
+.aspirateur-capteur {
+  fill: var(--or-pale);
+  stroke: var(--or-sombre);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.aspirateur-grille {
+  stroke: var(--or-sombre);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.aspirateur-retour {
+  font-family: var(--police-texte);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--vert);
+}
+
+.aspirateur-retour.faux {
+  fill: var(--rouge);
+}
+
+.aspirateur-score {
+  color: var(--encre);
+}
+
+.contraste-eleve .aspirateur-scene {
+  border-color: var(--encre);
+  background: #fff;
+}
+
+.contraste-eleve .aspirateur-capteur,
+.contraste-eleve .aspirateur-grille {
+  stroke: var(--encre);
+}
+
+.contraste-eleve .aspirateur-nom {
+  fill: var(--encre);
+}
